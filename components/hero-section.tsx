@@ -12,7 +12,7 @@ export function HeroSection() {
     <section id="top" className="relative overflow-hidden border-b border-border">
       <div className="mx-auto max-w-7xl px-5 pb-16 pt-12 md:px-10 md:pb-24 md:pt-20">
         <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-[10px] uppercase tracking-[.18em] text-muted-foreground">
-          <span>Portfolio / 2026</span><span className="hidden sm:block">Software development · Industrial applications · Real-time 3D</span><span>Germany</span>
+          <span>Portfolio / 2026</span><span className="hidden sm:block">Germany</span>
         </div>
         <div className="grid items-center gap-12 pt-12 lg:grid-cols-[1.35fr_.65fr] lg:gap-12 lg:pt-16">
           <div className="animate-[soft-rise_.7s_ease-out_both]">
