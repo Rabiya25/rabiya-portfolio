@@ -80,6 +80,7 @@ export function InteractiveEffects() {
   return (
     <>
       <div className="reading-progress" aria-hidden="true" />
+      <div className="pointer-trail" aria-hidden="true" />
       <div className="pointer-aura" aria-hidden="true" />
     </>
   )
