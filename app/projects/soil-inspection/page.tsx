@@ -15,8 +15,8 @@ const PROCESS = [
 ]
 const CHALLENGES = [
   { title: 'Fragile printed parts', issue: 'Some 3D-printed parts broke during handling and testing.', response: 'Reinforce the structure and revisit the geometry and print design.' },
-  { title: 'Probe insertion force', issue: 'The arm struggled to push the moisture probe into harder soil.', response: 'Consider a more direct vertical movement mechanism for the probe.' },
-  { title: 'Servo jitter', issue: 'The servos showed unstable movement when powered by the battery.', response: 'Review the power supply and mechanical load in a future iteration.' },
+  { title: 'Probe insertion force', issue: 'The arm struggled to push the moisture probe into harder soil.', response: 'The team found that lowering the arm slowly before applying the final push helped. A vertical slider was identified as a stronger option for a future version.' },
+  { title: 'Servo jitter and printed-part strength', issue: 'The servos showed unstable movement on battery power, and some 3D-printed parts were fragile during testing.', response: 'Review the power supply and mechanical load, and reinforce or redesign the printed components.' },
 ]
 
 function RobotSimulator() {
@@ -108,7 +108,19 @@ export default function SoilInspectionPage() {
 
         <section id="overview" className="scroll-mt-24">
           <SectionHeading number="01" eyebrow="PROJECT OVERVIEW" title="A small robot built to take measurements in the field." description="The project brought together a mobile platform, a remotely controlled arm and a soil-moisture sensor. The goal was to build and test a working physical concept, then identify what would need to improve in another iteration." />
-          <div className="grid gap-3 sm:grid-cols-3">{[['CONTROL','Phone + Bluetooth','Remote movement commands'],['MECHANISM','3 servo motors','Articulated inspection arm'],['OUTPUT','Moisture reading','Sensor value sent to the connected device']].map(([label,value,detail]) => <article key={label} className="rounded-xl border border-white/10 bg-white/[.025] p-5"><p className="font-mono text-[9px] tracking-widest text-emerald-300/75">{label}</p><p className="mt-3 text-xl font-semibold">{value}</p><p className="mt-2 text-xs leading-5 text-white/45">{detail}</p></article>)}</div>
+          <div className="grid gap-3 sm:grid-cols-3">{[['CONTROL','HC-08 Bluetooth','Phone commands sent over a serial connection'],['MECHANISM','3 servo motors','Two synchronised arm servos; a third rotation servo was mounted but disabled'],['OUTPUT','Analog moisture reading','Sensor value classified and returned to the phone']].map(([label,value,detail]) => <article key={label} className="rounded-xl border border-white/10 bg-white/[.025] p-5"><p className="font-mono text-[9px] tracking-widest text-emerald-300/75">{label}</p><p className="mt-3 text-xl font-semibold">{value}</p><p className="mt-2 text-xs leading-5 text-white/45">{detail}</p></article>)}</div>
+          <div className="mt-8 grid gap-6 rounded-xl border border-white/10 bg-[#111b1a] p-5 md:grid-cols-[.8fr_1.2fr] md:p-7">
+            <div><p className="font-mono text-[10px] tracking-widest text-emerald-300">PROTOTYPE CONFIGURATION</p><h3 className="mt-3 text-2xl font-semibold">The hardware and control setup.</h3><p className="mt-3 text-sm leading-7 text-white/50">The team used a tracked mobile base and an Arduino-based controller. A two-segment arm carried the soil-moisture probe, with the two arm servos moving in a coordinated sequence.</p></div>
+            <dl className="grid gap-4 text-sm sm:grid-cols-2">
+              <div className="border-l border-emerald-300/50 pl-4"><dt className="font-mono text-[9px] tracking-widest text-white/35">MOBILE PLATFORM</dt><dd className="mt-1 font-medium">DFRobot Devastator tracked base</dd></div>
+              <div className="border-l border-emerald-300/50 pl-4"><dt className="font-mono text-[9px] tracking-widest text-white/35">CONTROLLER</dt><dd className="mt-1 font-medium">Romeo V1 · Arduino-based</dd></div>
+              <div className="border-l border-emerald-300/50 pl-4"><dt className="font-mono text-[9px] tracking-widest text-white/35">COMMUNICATION</dt><dd className="mt-1 font-medium">HC-08 Bluetooth · UART serial</dd></div>
+              <div className="border-l border-emerald-300/50 pl-4"><dt className="font-mono text-[9px] tracking-widest text-white/35">MECHANISM</dt><dd className="mt-1 font-medium">Two-segment, 3D-printed arm designed in Fusion 360</dd></div>
+              <div className="border-l border-emerald-300/50 pl-4"><dt className="font-mono text-[9px] tracking-widest text-white/35">ACTUATION</dt><dd className="mt-1 font-medium">Two positional servos with synchronised movement</dd></div>
+              <div className="border-l border-emerald-300/50 pl-4"><dt className="font-mono text-[9px] tracking-widest text-white/35">SENSING</dt><dd className="mt-1 font-medium">Soil-moisture probe with analog readout</dd></div>
+            </dl>
+          </div>
+          <p className="mt-4 text-xs leading-6 text-white/40">The prototype was also field-tested outdoors in winter conditions. The details above describe the shared group build; individual task ownership is not assigned here.</p>
         </section>
 
         <section id="simulator" className="mt-20 scroll-mt-24">
@@ -133,7 +145,16 @@ export default function SoilInspectionPage() {
 
         <section id="lessons" className="mt-20 scroll-mt-24">
           <SectionHeading number="05" eyebrow="TESTING / LESSONS LEARNED" title="The most useful findings came from testing." description="The physical prototype revealed limitations that were difficult to understand from the design alone. These became the starting points for future improvements." />
-          <div className="grid gap-3 md:grid-cols-3">{CHALLENGES.map((item,index) => <article key={item.title} className="rounded-xl border border-white/10 bg-white/[.025] p-5"><p className="font-mono text-[9px] tracking-widest text-amber-200/75">CHALLENGE 0{index+1}</p><h3 className="mt-4 text-lg font-semibold">{item.title}</h3><p className="mt-3 text-sm leading-6 text-white/55">{item.issue}</p><div className="mt-5 border-t border-white/10 pt-4"><p className="font-mono text-[9px] text-emerald-300/75">NEXT DESIGN CONSIDERATION</p><p className="mt-2 text-sm leading-6 text-white/65">{item.response}</p></div></article>)}</div>
+          <div className="grid gap-3 md:grid-cols-3">{CHALLENGES.map((item,index) => <article key={item.title} className="rounded-xl border border-white/10 bg-white/[.025] p-5"><p className="font-mono text-[9px] tracking-widest text-amber-200/75">CHALLENGE 0{index+1}</p><h3 className="mt-4 text-lg font-semibold">{item.title}</h3><p className="mt-3 text-sm leading-6 text-white/55">{item.issue}</p><div className="mt-5 border-t border-white/10 pt-4"><p className="font-mono text-[9px] text-emerald-300/75">RESPONSE / NEXT DESIGN CONSIDERATION</p><p className="mt-2 text-sm leading-6 text-white/65">{item.response}</p></div></article>)}</div>
+          <div className="mt-6 rounded-xl border border-white/10 bg-[#111b1a] p-5 md:p-7">
+            <p className="font-mono text-[10px] tracking-widest text-emerald-300">DEBUGGING NOTES / EMBEDDED CONTROL</p>
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-white/60">
+              <li><span className="font-medium text-white/85">Bluetooth serial wiring:</span> RX and TX were initially crossed; swapping the connections restored communication.</li>
+              <li><span className="font-medium text-white/85">Uploading firmware:</span> the HC-08 shared the serial pins, so it had to be disconnected while flashing the controller.</li>
+              <li><span className="font-medium text-white/85">Arm movement:</span> the two positional servos were driven with interpolated movement so they could move together rather than jumping independently.</li>
+              <li><span className="font-medium text-white/85">Base rotation:</span> a rotation servo remained mounted but was disabled in the tested configuration.</li>
+            </ul>
+          </div>
           <div className="mt-5 rounded-xl border border-emerald-300/20 bg-emerald-300/[.045] p-6 md:p-8"><p className="font-mono text-[10px] tracking-widest text-emerald-300">POSSIBLE NEXT ITERATION</p><h3 className="mt-3 text-2xl font-semibold">Make the sensing mechanism more reliable.</h3><p className="mt-3 max-w-3xl text-sm leading-7 text-white/55">Ideas for a future version included reinforcing and redesigning the arm, adding a vertical slider for more direct probe movement, and exploring additional sensors and autonomous movement.</p></div>
         </section>
 
