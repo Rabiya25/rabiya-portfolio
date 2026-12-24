@@ -1,57 +1,27 @@
+'use client'
+
+import { useState } from 'react'
+import { ArrowDown } from 'lucide-react'
+
 const EXPERIENCE = [
-  {
-    period: 'JUN 2024 — AUG 2026',
-    role: 'Working Student · Master’s Thesis · Intern',
-    company: 'Siemens Healthineers AG — Innovation Project Management / Innovation Think Tank',
-    points: [
-      'Working Student (May–Aug 2026): built C#/.NET tools and JSON workflows to automate technical component assignment and configuration; collaborated with stakeholders to clarify operational requirements and implementation options.',
-      'Master’s Thesis (Oct 2025–Mar 2026): developed a modular Unity/C# AR application for Magic Leap 2 to inspect radiation-leakage measurements on a 3D collimator model.',
-      'Designed spatial, world-space UI with repositionable panels and threshold-based filtering; integrated hand tracking and conducted usability testing with operators in the intended use context.',
-      'Connected CSV measurement data with GLB assets and integrated OpenXR, XR Interaction Toolkit, Magic Leap SDK and Android plugins.',
-      'Working Student (Jan–Aug 2025): reduced a 3D data-processing workflow from 1–5 minutes to 1–2 seconds; integrated CAD models at runtime, used Blender to adjust models/materials/textures and tested Unity URP scenes.',
-      'Intern, Innovation Think Tank (Jun–Nov 2024): built modular Unity/C# components, reusable object scaling, rotation and alignment interactions, and runtime 3D asset integration workflows.',
-    ],
-    stack: 'C# · .NET · Unity · Unity URP · Magic Leap 2 · Hand Tracking · OpenXR · XR Interaction Toolkit · Blender · JSON · GLB/glTF',
-  },
-  {
-    period: 'OCT 2023 — FEB 2024',
-    role: 'Student Assistant — Data Mining',
-    company: 'Technical University of Munich (TUM)',
-    points: [
-      'Created Python/Selenium scripts for automated data collection and analysed datasets using pandas and Jupyter.',
-    ],
-    stack: 'Python · Selenium · pandas · Jupyter',
-  },
-  {
-    period: 'FEB 2021 — FEB 2023',
-    role: 'Platform Experience Associate',
-    company: 'Accenture',
-    points: [
-      'Analysed complex platform cases against defined quality and safety guidelines and contributed to more consistent processes.',
-    ],
-    stack: 'Platform Experience · Quality Analysis · Platform Safety',
-  },
+ {period:'JUN 2024 — AUG 2026',company:'Siemens Healthineers',location:'Kemnath, Germany',roles:[
+  {title:'Working Student · Innovation Project Management',dates:'MAY — AUG 2026',points:['Built C#/.NET tools and JSON workflows to automate technical component assignment and configuration.','Worked with stakeholders to clarify operational requirements, discuss implementation options and test solutions against user needs.'],stack:'C# · .NET · JSON · Requirements clarification'},
+  {title:'Master’s Thesis · AR Framework for Radiation Leakage Visualization',dates:'OCT 2025 — MAR 2026',points:['Developed a modular Unity/C# AR application for Magic Leap 2 to inspect radiation-leakage measurements on a 3D collimator model.','Connected CSV measurement data with GLB assets; designed repositionable spatial UI and threshold-based filtering.','Integrated hand tracking and conducted usability testing with operators in the intended use context.'],stack:'Unity · C# · Magic Leap 2 · OpenXR · XR Interaction Toolkit · GLB'},
+  {title:'Working Student · Innovation Project Management',dates:'JAN — AUG 2025',points:['Reduced a 3D data-processing workflow from 1–5 minutes to 1–2 seconds through profiling and restructuring C#/Unity components.','Integrated CAD models at runtime and used Blender to adjust models, materials and textures; tested Unity URP scenes.'],stack:'C# · Unity URP · Blender · CAD · GLB/glTF'},
+  {title:'Intern · Innovation Think Tank',dates:'JUN — NOV 2024',points:['Built modular Unity/C# components, reusable scale, rotate and align interactions, and runtime 3D asset integration workflows.'],stack:'Unity · C# · 3D interaction'}]},
+ {period:'OCT 2023 — FEB 2024',company:'Technical University of Munich',location:'Munich, Germany',roles:[{title:'Student Assistant · Data Mining',dates:'OCT 2023 — FEB 2024',points:['Created Python/Selenium scripts for automated data collection and processed datasets using pandas and Jupyter.'],stack:'Python · Selenium · pandas · Jupyter'}]},
+ {period:'FEB 2021 — FEB 2023',company:'Accenture',location:'India',roles:[{title:'Platform Experience Associate',dates:'FEB 2021 — FEB 2023',points:['Analysed complex platform cases against defined quality and safety guidelines and contributed to consistent case handling.'],stack:'Platform operations · Quality analysis · Platform safety'}]}
 ]
 
 export function ExperienceSection() {
-  return (
-    <section id="experience" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <p className="section-kicker font-mono text-xs">03 / CAREER.LOG</p>
-        <h2 className="mt-3 text-4xl font-bold tracking-tight text-balance md:text-5xl">Experience across software and technology.</h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">From platform operations and data mining to industrial software, spatial interaction design and augmented reality.</p>
-        <div className="ml-3 mt-12 space-y-8 border-l border-accent/40 pl-7 md:ml-5 md:pl-9">
-          {EXPERIENCE.map(job => <article key={job.company + job.period} data-tilt className="interactive-glow timeline-card rounded-xl border border-border bg-card/60 p-6 transition-colors hover:border-accent/40 md:p-8">
-            <p className="font-mono text-xs tracking-widest text-accent">{job.period}</p>
-            <h3 className="mt-3 text-xl font-semibold text-foreground">{job.role}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{job.company}</p>
-            <ul className="mt-5 space-y-3">
-              {job.points.map(point => <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted-foreground"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{point}</li>)}
-            </ul>
-            <p className="mt-6 border-t border-border pt-4 font-mono text-xs leading-6 text-muted-foreground">{job.stack}</p>
-          </article>)}
-        </div>
-      </div>
-    </section>
-  )
+ const [expanded,setExpanded]=useState('Siemens Healthineers')
+ return <section id="experience" className="border-b border-border"><div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+  <div className="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:gap-20">
+   <div><p className="section-kicker font-mono text-[10px] uppercase tracking-[.18em]">03 / Career history</p><h2 className="mt-5 max-w-md text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Experience shaped by real engineering work.</h2><p className="mt-5 max-w-sm text-sm leading-7 text-muted-foreground">A path through industrial software, immersive technology, data and platform operations.</p><p className="mt-10 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">2021 — 2026 <span className="text-accent">/</span> Germany & India</p></div>
+   <div className="border-t border-border">{EXPERIENCE.map(job=><article key={job.company} className="border-b border-border">
+    <button type="button" onClick={()=>setExpanded(expanded===job.company?'':job.company)} aria-expanded={expanded===job.company} className="flex w-full items-center justify-between gap-5 py-6 text-left"><span><span className="block font-mono text-[10px] tracking-wider text-accent">{job.period}</span><span className="mt-2 block text-xl font-semibold tracking-tight md:text-2xl">{job.company}</span><span className="mt-1 block text-xs text-muted-foreground">{job.location} · {job.roles.length} {job.roles.length===1?'role':'roles'}</span></span><span className={`grid h-9 w-9 shrink-0 place-items-center border border-border transition-transform ${expanded===job.company?'rotate-180 bg-accent text-white':'text-muted-foreground'}`}><ArrowDown className="h-4 w-4"/></span></button>
+    {expanded===job.company&&<div className="pb-7">{job.roles.map(role=><div key={role.title} className="mb-6 border-l-2 border-accent/30 pl-5 last:mb-0 md:pl-7"><p className="font-mono text-[9px] uppercase tracking-widest text-accent">{role.dates}</p><h3 className="mt-2 text-base font-semibold">{role.title}</h3><ul className="mt-3 space-y-2">{role.points.map(point=><li key={point} className="flex gap-3 text-sm leading-6 text-muted-foreground"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"/>{point}</li>)}</ul><p className="mt-4 font-mono text-[10px] leading-5 text-muted-foreground">{role.stack}</p></div>)}</div>}
+   </article>)}</div>
+  </div>
+ </div></section>
 }
