@@ -1,43 +1,9 @@
-import { Mail, ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 
 export function ContactSection() {
-  return (
-    <section id="contact" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <p className="font-mono text-sm text-muted-foreground">05 / Contact</p>
-        <h2 className="mt-3 text-5xl font-bold tracking-tight text-balance md:text-6xl">
-          Get in touch.
-        </h2>
-        <p className="mt-6 max-w-md text-pretty leading-relaxed text-muted-foreground">
-          I&apos;m looking for software development, XR, Unity, and real-time 3D
-          roles. If you want to talk about a project or a role, send me a
-          message.
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="mailto:rabiyabasri2025@gmail.com"
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 font-mono text-sm text-accent-foreground transition-opacity hover:opacity-90"
-          >
-            <Mail className="h-4 w-4" />
-            rabiyabasri2025@gmail.com
-          </a>
-          <a
-            href="https://www.linkedin.com/in/rabiya-basri-a4a38326b/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 font-mono text-sm text-foreground transition-colors hover:border-foreground/40"
-          >
-            LinkedIn
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-        </div>
-
-        <p className="mt-8 flex items-center gap-2 font-mono text-sm text-muted-foreground">
-          <MapPin className="h-4 w-4" />
-          Bayreuth, Germany
-        </p>
-      </div>
-    </section>
-  )
+ return <section id="contact" className="bg-[#17212b] text-[#f5f4ef]"><div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+  <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end"><div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#a6baff]">06 / Contact</p><h2 className="mt-6 max-w-4xl text-5xl font-semibold leading-[.98] tracking-[-.05em] md:text-7xl">Let’s build<br/><span className="text-[#a6baff]">useful software.</span></h2><p className="mt-7 max-w-xl text-sm leading-7 text-white/60 md:text-base">I’m open to software engineering roles involving C#/.NET, application development, data processing and interactive 3D systems. If my experience matches your team’s work, I’d be glad to connect.</p></div>
+  <div className="flex flex-col items-start gap-3 lg:items-end"><a href="mailto:rabiyabasri2025@gmail.com" className="interactive-button inline-flex items-center gap-3 bg-[#a6baff] px-6 py-4 text-xs font-semibold text-[#17212b]">rabiyabasri2025@gmail.com <Mail className="h-4 w-4"/></a><a href="https://www.linkedin.com/in/rabiya-basri-a4a38326b/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 text-xs text-white/70 transition-colors hover:border-white/60 hover:text-white">Connect on LinkedIn <ArrowUpRight className="h-4 w-4"/></a></div></div>
+  <div className="mt-20 flex flex-col justify-between gap-3 border-t border-white/15 pt-5 font-mono text-[9px] uppercase tracking-widest text-white/45 sm:flex-row"><span>Rabiya Basri / Software Engineer · C#/.NET · Unity</span><span>Germany · Open to opportunities</span><span>© 2026</span></div>
+ </div></section>
 }

@@ -1,37 +1,17 @@
-const EDUCATION = [
-  { degree: 'M.Sc. Software Engineering', place: 'Hochschule Heilbronn, Germany', note: 'Completed August 2026' },
-  { degree: 'Bachelor of Computer Applications', place: 'The Oxford College of Science, Bangalore' },
-]
-
 export function AboutSection() {
+  const principles = [
+    ['01', 'Understand the problem', 'I start by understanding the technical requirement, the data involved and how the software will be used.'],
+    ['02', 'Build maintainable software', 'I focus on modular components, clear data flows and practical integration with existing systems.'],
+    ['03', 'Test and improve', 'I use profiling, debugging and user feedback to check behaviour and improve reliability.'],
+  ]
   return (
-    <section id="about" className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:py-28 lg:grid-cols-2">
-        <div>
-          <p className="section-kicker font-mono text-xs">02 / ABOUT.MD</p>
-          <h2 className="mt-3 text-4xl font-bold tracking-tight text-balance md:text-5xl">Engineering ideas into interactive experiences.</h2>
-          <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
-            I completed my M.Sc. in Software Engineering at Hochschule Heilbronn in August 2026.
-            My experience combines software development, industrial applications and immersive
-            technologies, including several roles at Siemens Healthineers.
-          </p>
-          <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-            I am interested in engineering roles where software meets real-world systems — from
-            data processing and visualization to interactive XR applications. I value clear
-            problem-solving, thoughtful implementation and technology that makes complex
-            information easier to understand.
-          </p>
+    <section id="about" className="border-b border-border bg-[#eeeee8]">
+      <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+        <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
+          <div><p className="section-kicker font-mono text-[10px] uppercase tracking-[.18em]">01 / Profile</p><h2 className="mt-5 max-w-md text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Software development shaped by real engineering problems.</h2></div>
+          <div><p className="max-w-3xl text-xl leading-relaxed tracking-tight text-foreground/90 md:text-2xl">I develop technical applications that process engineering data, integrate software components and make complex information easier to work with.</p><p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">I hold an M.Sc. in Software Engineering from Hochschule Heilbronn. At Siemens Healthineers, I progressed through an internship, working-student roles and my master’s thesis, contributing to C#/.NET tools, data-processing workflows and a Unity-based AR application for industrial visualization.</p><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">Earlier, at the Technical University of Munich, I developed Python and Selenium scripts for automated data collection. I enjoy solving problems that require understanding both the software and the technical context in which it operates.</p></div>
         </div>
-        <div className="lg:pt-14">
-          <p className="font-mono text-xs tracking-widest text-accent">EDUCATION.LOG</p>
-          <ul className="mt-6 space-y-6">
-            {EDUCATION.map(item => <li key={item.degree} className="border-l border-accent/50 pl-5">
-              <p className="font-medium text-foreground">{item.degree}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{item.place}</p>
-              {item.note && <p className="mt-1 font-mono text-xs text-accent">{item.note}</p>}
-            </li>)}
-          </ul>
-        </div>
+        <div className="mt-16 grid border-y border-border md:grid-cols-3">{principles.map(([n,title,desc],i)=><article key={n} className={`py-6 md:px-7 md:py-8 ${i!==2?'border-b border-border md:border-b-0 md:border-r':''} md:first:pl-0`}><p className="font-mono text-[10px] text-accent">{n} / APPROACH</p><h3 className="mt-4 text-lg font-semibold">{title}</h3><p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">{desc}</p></article>)}</div>
       </div>
     </section>
   )

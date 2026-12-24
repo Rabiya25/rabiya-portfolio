@@ -1,76 +1,25 @@
-const SKILL_GROUPS = [
-  {
-    title: 'XR & 3D',
-    items: [
-      'Unity',
-      'OpenXR',
-      'XR Interaction Toolkit',
-      'Magic Leap 2',
-      'AR/VR Development',
-      'Real-Time 3D',
-      '3D Visualization',
-      'Digital Twin',
-    ],
-  },
-  {
-    title: 'LANGUAGES',
-    items: ['C#', '.NET', 'Python'],
-  },
-  {
-    title: 'DATA & AUTOMATION',
-    items: [
-      'pandas',
-      'Selenium',
-      'BeautifulSoup',
-      'CSV / JSON Pipelines',
-      'Jupyter / Google Colab',
-    ],
-  },
-  {
-    title: '3D ASSETS & CONTENT',
-    items: [
-      'GLB / glTF',
-      'CAD Integration',
-      'Runtime Asset Loading',
-      'Interaction Design',
-    ],
-  },
-  {
-    title: 'TOOLING & PRACTICES',
-    items: ['Git', 'Visual Studio', 'Usability', 'QA & Process Optimization'],
-  },
+'use client'
+
+import { useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+
+const GROUPS = [
+ {id:'software',title:'Software development',summary:'Developing application features, reusable components and maintainable code.',skills:['C#','.NET','C++','Python','Object-oriented programming','Modular architecture','Data structures & algorithms','Design patterns','Debugging','Performance profiling'],evidence:'Siemens Healthineers · C#/.NET automation tools and reusable Unity/C# components; TUM · Python/Selenium data collection.'},
+ {id:'data',title:'Backend & data processing',summary:'Working with structured data, file-based workflows and software integration.',skills:['SQL','SQL Server','JSON','CSV','Data pipelines','REST APIs','API / SDK integration','Runtime configuration'],evidence:'Siemens Healthineers · JSON mapping workflows, CSV/GLB processing and technical data visualization; SQL-based data access in software development.'},
+ {id:'xr',title:'Unity, 3D & XR',summary:'Building interactive real-time 3D applications and immersive experiences.',skills:['Unity','Unity URP','Real-time 3D visualization','Runtime asset loading','GLB / glTF','OpenXR','XR Interaction Toolkit','Magic Leap 2','Oculus Quest 2','Controller-based interaction','Ray-based UI selection','Touchpad input','Spatial UI'],evidence:'Siemens Healthineers · Runtime CAD/GLB workflows and an AR visualization framework; VR Safety Training · Oculus Quest 2.'},
+ {id:'ux',title:'Interaction & usability',summary:'Designing interfaces and evaluating interactions around user workflows.',skills:['Interaction design','Spatial interaction','Operator usability testing','Reusable interaction patterns','Requirements clarification','Figma','Mobile UI design'],evidence:'Operator usability testing during the thesis; a university website mobile UI redesign in Figma; requirements clarification at Siemens.'},
+ {id:'3d',title:'3D & physical prototyping',summary:'Preparing 3D assets and connecting digital designs with physical prototypes.',skills:['Blender','CAD models','GLB / glTF','Runtime asset loading','Fusion 360','3D printing','Sensor integration','Bluetooth communication'],evidence:'CAD/GLB workflows and Blender model preparation at Siemens; Fusion 360, 3D-printed parts and sensor integration in the soil robot group project.'},
+ {id:'quality',title:'Testing & development tools',summary:'Testing application behaviour, investigating defects and validating changes.',skills:['Unity Test Framework','Edit Mode testing','Play Mode testing','Functional testing','Integration testing','Software validation','Git','Visual Studio','VS Code','Blender'],evidence:'Testing and debugging Unity applications at Siemens; functional and integration testing during software development and hardware troubleshooting in the robotics project.'}
 ]
 
 export function SkillsSection() {
-  return (
-    <section id="skills" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <p className="font-mono text-sm text-muted-foreground">04 / Skills</p>
-        <h2 className="mt-3 text-4xl font-bold tracking-tight text-balance md:text-5xl">
-          Tools I reach for
-        </h2>
-
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((group) => (
-            <div key={group.title}>
-              <h3 className="font-mono text-xs tracking-widest text-muted-foreground">
-                {group.title}
-              </h3>
-              <ul className="mt-4 space-y-3">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-2.5 text-foreground"
-                  >
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-muted-foreground" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
+ const [active,setActive]=useState('software')
+ const selected=GROUPS.find(group=>group.id===active)??GROUPS[0]
+ return <section id="skills" className="border-b border-border bg-[#eeeee8]"><div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+  <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="section-kicker font-mono text-[10px] uppercase tracking-[.18em]">04 / Capabilities</p><h2 className="mt-5 max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">Technologies applied in projects and professional work.</h2></div><p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">Explore the languages, frameworks and tools I have used, with examples from my work.</p></div>
+  <div className="mt-12 grid border border-border bg-background lg:grid-cols-[.8fr_1.2fr]">
+   <div className="border-b border-border p-3 lg:border-b-0 lg:border-r">{GROUPS.map((group,i)=><button key={group.id} type="button" onClick={()=>setActive(group.id)} aria-pressed={active===group.id} className={`flex w-full items-center gap-4 border-b border-border px-4 py-5 text-left last:border-0 transition-colors ${active===group.id?'bg-accent text-white':'text-foreground hover:bg-muted'}`}><span className={`font-mono text-[10px] ${active===group.id?'text-white/65':'text-accent'}`}>0{i+1}</span><span className="flex-1 text-sm font-semibold">{group.title}</span><ArrowUpRight className="h-4 w-4 opacity-60"/></button>)}</div>
+   <div className="min-h-[350px] p-6 sm:p-9"><p className="font-mono text-[10px] uppercase tracking-widest text-accent">Capability / 0{GROUPS.findIndex(g=>g.id===active)+1}</p><h3 className="mt-4 text-2xl font-semibold tracking-tight">{selected.title}</h3><p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{selected.summary}</p><div className="mt-7 flex flex-wrap gap-2">{selected.skills.map(skill=><span key={skill} className="border border-border bg-card px-3 py-2 text-xs">{skill}</span>)}</div><div className="mt-9 border-t border-border pt-5"><p className="font-mono text-[9px] uppercase tracking-widest text-accent">Applied in practice</p><p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">{selected.evidence}</p></div></div>
+  </div>
+ </div></section>
 }

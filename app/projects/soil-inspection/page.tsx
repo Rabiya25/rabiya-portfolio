@@ -1,452 +1,166 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { SoilDebugExplorer } from '@/components/soil-debug-explorer'
 
-const TAGS = [
-  'Embedded Systems',
-  'Bluetooth',
-  'Sensors',
-  'Servo Motors',
-  '3D Printing',
+const facts = [
+  ['PLATFORM', 'DFRobot Devastator · tracked chassis'],
+  ['CONTROLLER', 'Romeo V1 · Arduino-compatible'],
+  ['COMMUNICATION', 'HC-08 Bluetooth · UART serial'],
+  ['MECHANISM', 'Fusion 360 · 3D-printed two-segment arm'],
+  ['ACTUATION', 'Two synchronised positional servos'],
+  ['SENSING', 'Soil-moisture probe · analog input'],
+  ['SOFTWARE', 'Arduino C++ · PlatformIO'],
 ]
+
+const stages = [
+  { id: '01', title: 'Command input', detail: 'The operator sends movement or arm commands from a phone over Bluetooth.' },
+  { id: '02', title: 'Serial communication', detail: 'The HC-08 module passes the received command to the controller over UART.' },
+  { id: '03', title: 'Control and actuation', detail: 'The controller maps commands to tracked-base movement and coordinated servo positions.' },
+  { id: '04', title: 'Measurement', detail: 'The probe is positioned in the soil and the moisture sensor provides an analog reading.' },
+  { id: '05', title: 'Feedback', detail: 'The analog sensor reading is classified into moisture states and streamed back to the phone.' },
+]
+
+function SectionLabel({ index, label }: { index: string; label: string }) {
+  return (
+    <div className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent">
+      <span>{index}</span><span className="h-px w-8 bg-accent/50" /><span>{label}</span>
+    </div>
+  )
+}
 
 export default function SoilInspectionPage() {
   return (
-    <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-12 md:py-20">
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto max-w-7xl px-5 pb-24 pt-6 md:px-10">
+        <nav className="flex items-center justify-between border-b border-border pb-5 text-xs text-muted-foreground">
+          <Link href="/#work" className="transition-colors hover:text-accent">← Back to selected work</Link>
+          <span className="hidden font-mono tracking-wider sm:block">ENGINEERING CASE STUDY&nbsp; / &nbsp;2023–24</span>
+        </nav>
 
-        {/* Back */}
-        <Link
-          href="/#work"
-          className="inline-flex font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          ← Back to projects
-        </Link>
-
-        {/* Hero */}
-        <header className="mt-14 max-w-4xl">
-          <p className="font-mono text-sm text-muted-foreground">
-            REALTIME SYSTEMS · WS 23/24
-          </p>
-
-          <h1 className="mt-4 text-5xl font-bold tracking-tight md:text-7xl">
-            Soil Moisture
-            <br />
-            Inspection Robot
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            A robotic prototype designed to measure soil moisture and transmit
-            sensor data in real time, combining remote control, embedded
-            sensing and a servo-driven inspection arm.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-2">
-            {TAGS.map((tag) => (
-              <span
-                key={tag}
-                className="rounded border border-border px-3 py-1.5 font-mono text-xs text-foreground/80"
-              >
-                {tag}
-              </span>
-            ))}
+        <header className="grid gap-10 border-b border-border py-14 md:py-20 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[.18em] text-accent">Embedded systems · Robotics · Group project</p>
+            <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-.04em] md:text-6xl">Soil moisture<br /><span className="text-muted-foreground">inspection robot</span></h1>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-foreground/75 md:text-lg">A mobile prototype integrating Bluetooth command input, embedded control, a servo-actuated probe mechanism and soil-moisture measurement.</p>
+            <div className="mt-9 grid max-w-xl grid-cols-2 gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-3">
+              <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Project type</p><p className="mt-1 text-sm text-foreground/90">Team project</p></div>
+              <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Course</p><p className="mt-1 text-sm text-foreground/90">Real-Time Systems</p></div>
+              <div><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Period</p><p className="mt-1 text-sm text-foreground/90">WS 2023/24</p></div>
+            </div>
           </div>
+          <figure className="overflow-hidden border border-border bg-card">
+            <div className="relative aspect-[5/4]">
+              <Image src="/projects/soil-robot-showcase.png" alt="Physical prototype of the soil moisture inspection robot" fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
+            </div>
+            <figcaption className="flex justify-between border-t border-border px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"><span>Physical prototype</span><span>Fig. 01</span></figcaption>
+          </figure>
         </header>
 
-        {/* Hero image */}
-        <section className="mt-14">
-          <div className="relative aspect-video overflow-hidden rounded-2xl border border-border">
-            <Image
-              src="/projects/soil-robot-showcase.png"
-              alt="Soil moisture inspection robot prototype"
-              fill
-              priority
-              className="object-cover"
-            />
-          </div>
-
-          <p className="mt-3 font-mono text-xs text-muted-foreground">
-            Soil Moisture Inspection Robot · Realtime Systems
-          </p>
-        </section>
-
-        {/* Project facts */}
-        <section className="mt-16 grid border-y border-border md:grid-cols-3">
-
-          <div className="border-b border-border py-6 md:border-b-0 md:border-r md:pr-8">
-            <p className="font-mono text-xs text-muted-foreground">
-              PROJECT
-            </p>
-
-            <p className="mt-2 font-medium">
-              Realtime Systems · WS23/24
-            </p>
-          </div>
-
-          <div className="border-b border-border py-6 md:border-b-0 md:border-r md:px-8">
-            <p className="font-mono text-xs text-muted-foreground">
-              CONTROL
-            </p>
-
-            <p className="mt-2 font-medium">
-              Phone · Bluetooth
-            </p>
-          </div>
-
-          <div className="py-6 md:pl-8">
-            <p className="font-mono text-xs text-muted-foreground">
-              SENSING
-            </p>
-
-            <p className="mt-2 font-medium">
-              Soil moisture sensor
-            </p>
-          </div>
-
-        </section>
-
-        {/* 01 Concept */}
-        <section className="mt-24">
-          <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-
-            <div>
-              <p className="font-mono text-sm text-muted-foreground">
-                01 / CONCEPT
-              </p>
-
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-                From soil measurement to real-time data
-              </h2>
+        <div className="grid gap-12 py-14 lg:grid-cols-[190px_1fr] lg:gap-16">
+          <aside className="hidden lg:block">
+            <div className="sticky top-8 space-y-4 border-l border-border pl-4 text-xs text-muted-foreground">
+              <p className="mb-5 font-mono uppercase tracking-widest text-muted-foreground">On this page</p>
+              <a className="block hover:text-accent" href="#system">System overview</a>
+              <a className="block hover:text-accent" href="#architecture">Architecture</a>
+              <a className="block hover:text-accent" href="#implementation">Implementation</a>
+              <a className="block hover:text-accent" href="#validation">Testing & debugging</a>
+              <a className="block hover:text-accent" href="#next-steps">Next iteration</a>
             </div>
+          </aside>
 
-            <div className="max-w-2xl text-muted-foreground">
-              <p className="leading-relaxed">
-                The project explored the idea of a robot that could take soil
-                measurements and provide farmers with real-time data.
-              </p>
-
-              <p className="mt-4 leading-relaxed">
-                The prototype focused on demonstrating the basic functionality
-                of this concept and providing a foundation for further
-                iterations of the design and features.
-              </p>
-            </div>
-
-          </div>
-        </section>
-
-        {/* 02 System */}
-        <section className="mt-24">
-
-          <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-
-            <div>
-              <p className="font-mono text-sm text-muted-foreground">
-                02 / SYSTEM
-              </p>
-
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-                A mobile robot with an articulated sensor arm
-              </h2>
-            </div>
-
-            <div>
-              <ul className="divide-y divide-border border-y border-border">
-
-                <li className="py-5">
-                  <p className="font-medium">
-                    Remote control
-                  </p>
-
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    The robot could be controlled using a phone through a
-                    Bluetooth connection, including forward, backward, left
-                    and right movement.
-                  </p>
-                </li>
-
-                <li className="py-5">
-                  <p className="font-medium">
-                    Robot arm
-                  </p>
-
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    A servo-driven arm moved the soil sensor up and down to
-                    position it for measurements.
-                  </p>
-                </li>
-
-                <li className="py-5">
-                  <p className="font-medium">
-                    Soil sensing
-                  </p>
-
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    The soil moisture sensor was adjusted to differentiate
-                    between different moisture levels and transmit the
-                    resulting value to the connected device.
-                  </p>
-                </li>
-
-                <li className="py-5">
-                  <p className="font-medium">
-                    Three servo motors
-                  </p>
-
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    Three servo motors provided flexibility for controlling
-                    the robot arm.
-                  </p>
-                </li>
-
-              </ul>
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* 03 Hardware */}
-        <section className="mt-24">
-
-          <div className="max-w-2xl">
-            <p className="font-mono text-sm text-muted-foreground">
-              03 / HARDWARE
-            </p>
-
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-              Hardware and custom components
-            </h2>
-
-            <p className="mt-5 leading-relaxed text-muted-foreground">
-              The prototype combined electronic components with custom
-              3D-printed parts designed for the robot arm.
-            </p>
-          </div>
-
-          <div className="mt-10 overflow-hidden rounded-2xl border border-border">
-            <div className="relative aspect-video">
-              <Image
-                src="/projects/soil-components.png"
-                alt="Components used in the soil moisture inspection robot"
-                fill
-                className="object-contain bg-background"
-              />
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-
-            {[
-              'Soil moisture sensor',
-              'Bluetooth module',
-              'Servo motors',
-              'Output module',
-              'Connecting wires',
-              'Custom 3D parts',
-            ].map((item) => (
-              <div
-                key={item}
-                className="rounded-lg border border-border px-4 py-3 font-mono text-xs text-muted-foreground"
-              >
-                {item}
+          <div className="min-w-0 space-y-20">
+            <section id="system" className="scroll-mt-10">
+              <SectionLabel index="01" label="System overview" />
+              <div className="grid gap-8 xl:grid-cols-[1fr_.85fr]">
+                <div>
+                  <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Connecting remote operation with physical measurement.</h2>
+                  <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">The project combined a tracked mobile platform with a custom arm designed to position a soil-moisture probe. A phone provided remote commands, while the embedded controller handled movement and sensor interaction.</p>
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">This was a group project combining mechanical design, embedded programming and system integration. Outdoor testing in winter conditions exposed practical constraints that were not obvious during initial assembly.</p>
+                </div>
+                <div className="border border-border bg-card">
+                  <div className="border-b border-border px-5 py-4"><p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">System configuration</p></div>
+                  <dl className="divide-y divide-border">
+                    {facts.map(([key, value]) => <div key={key} className="grid gap-2 px-5 py-3 sm:grid-cols-[125px_1fr]"><dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{key}</dt><dd className="text-sm text-foreground/90">{value}</dd></div>)}
+                  </dl>
+                </div>
               </div>
-            ))}
+            </section>
 
+            <section id="architecture" className="scroll-mt-10">
+              <SectionLabel index="02" label="System architecture" />
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">A command-to-measurement pipeline.</h2>
+                <p className="max-w-sm text-xs leading-6 text-muted-foreground">Conceptual system flow based on the group prototype; not a circuit or wiring diagram.</p>
+              </div>
+              <div className="mt-8 border border-border bg-card">
+                {stages.map((stage, i) => <div key={stage.id} className="grid gap-3 border-b border-white/[.07] px-5 py-5 last:border-0 md:grid-cols-[54px_190px_1fr] md:items-center md:px-7">
+                  <span className="font-mono text-xs text-accent">{stage.id}</span>
+                  <h3 className="text-sm font-semibold text-foreground">{stage.title}</h3>
+                  <p className="text-sm leading-6 text-muted-foreground">{stage.detail}</p>
+                </div>)}
+              </div>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                <div className="border-l-2 border-accent/60 bg-muted/40 px-4 py-4"><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Input</p><p className="mt-2 text-sm text-foreground/90">Phone commands</p></div>
+                <div className="border-l-2 border-accent/60 bg-muted/40 px-4 py-4"><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Processing</p><p className="mt-2 text-sm text-foreground/90">UART + controller logic</p></div>
+                <div className="border-l-2 border-accent/60 bg-muted/40 px-4 py-4"><p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Output</p><p className="mt-2 text-sm text-foreground/90">Actuation + sensor feedback</p></div>
+              </div>
+            </section>
+
+            <section id="implementation" className="scroll-mt-10">
+              <SectionLabel index="03" label="Implementation details" />
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Mechanical design meets embedded control.</h2>
+              <div className="mt-8 grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
+                <div>
+                  <h3 className="text-lg font-semibold">Arm design and fabrication</h3>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">The two-segment arm was modelled in Fusion 360 and fabricated using 3D printing. Two positional servos drove coordinated movement to lower and position the probe. A third rotation servo was mounted but remained disabled in the tested configuration.</p>
+                  <div className="mt-6 border border-border bg-card p-4">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Mechanical components</p>
+                    <ul className="mt-3 space-y-2 text-sm text-foreground/75">
+                      <li>— Two-segment printed arm</li>
+                      <li>— Two coordinated positional servos</li>
+                      <li>— Soil-moisture probe mount</li>
+                      <li>— Tracked mobile chassis</li>
+                    </ul>
+                  </div>
+                </div>
+                <figure className="border border-border bg-card">
+                  <div className="relative aspect-[4/3]">
+                    <Image src="/projects/soil-components.png" alt="Electronic and mechanical components used in the robot prototype" fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-contain p-4" />
+                  </div>
+                  <figcaption className="border-t border-border px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Prototype components · Fig. 02</figcaption>
+                </figure>
+              </div>
+              <div className="mt-8">
+                <h3 className="text-lg font-semibold">Embedded communication and control</h3>
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">The phone communicated with the Romeo V1 controller through the HC-08 Bluetooth module. The module used a UART serial connection. The controller translated incoming commands into tracked-base movement and servo actions. The probe supplied an analog soil-moisture reading, which was classified and streamed back to the phone.</p>
+              </div>
+            </section>
+
+            <section id="validation" className="scroll-mt-10">
+              <SectionLabel index="04" label="Testing and debugging" />
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Integration issues found through testing.</h2>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">Bringing the electronics and mechanical assembly together surfaced practical issues across serial communication, firmware upload, motion control and power delivery.</p>
+              <SoilDebugExplorer />
+              <p className="mt-5 text-xs leading-6 text-muted-foreground">The prototype was also tested outdoors in winter conditions. The tests helped identify limitations in probe insertion, printed-part durability and battery-powered servo stability.</p>
+            </section>
+
+            <section id="next-steps" className="scroll-mt-10">
+              <SectionLabel index="05" label="Engineering reflection" />
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">What the next iteration should improve.</h2>
+              <div className="mt-7 grid gap-px border border-border bg-white/10 sm:grid-cols-2">
+                <div className="bg-card p-5"><p className="font-mono text-[10px] uppercase tracking-wider text-accent">01 / Mechanical</p><h3 className="mt-3 font-semibold">Redesign the probe mechanism</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Explore a vertical slider and reinforce the arm so the probe can be inserted more consistently into harder soil.</p></div>
+                <div className="bg-card p-5"><p className="font-mono text-[10px] uppercase tracking-wider text-accent">02 / Electrical</p><h3 className="mt-3 font-semibold">Improve power stability</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Investigate servo jitter under battery power and validate the supply under movement load.</p></div>
+                <div className="bg-card p-5"><p className="font-mono text-[10px] uppercase tracking-wider text-accent">03 / Sensing</p><h3 className="mt-3 font-semibold">Extend measurement capability</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Evaluate additional sensors to capture more information about the inspection environment.</p></div>
+                <div className="bg-card p-5"><p className="font-mono text-[10px] uppercase tracking-wider text-accent">04 / Autonomy</p><h3 className="mt-3 font-semibold">Reduce manual operation</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Explore autonomous movement as a future extension of the remotely controlled prototype.</p></div>
+              </div>
+            </section>
+
+            <footer className="flex flex-col justify-between gap-4 border-t border-border pt-7 sm:flex-row sm:items-center">
+              <div><p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">End of case study</p><p className="mt-2 text-sm text-foreground/75">Soil Moisture Inspection Robot · Group project</p></div>
+              <Link href="/#work" className="text-sm text-accent transition-colors hover:text-accent">← Back to selected work</Link>
+            </footer>
           </div>
-
-        </section>
-
-        {/* 04 Workflow */}
-        <section className="mt-24">
-
-          <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-
-            <div>
-              <p className="font-mono text-sm text-muted-foreground">
-                04 / WORKFLOW
-              </p>
-
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-                From first movement to final prototype
-              </h2>
-            </div>
-
-            <div>
-
-              <ol className="border-y border-border">
-
-                {[
-                  'Assemble the robot and test basic movement',
-                  'Research and test the sensors',
-                  'Test the servo motors',
-                  'Design the robot arm',
-                  'Model custom parts with Fusion 360',
-                  '3D print the arm components',
-                  'Assemble the arm and attach it to the robot',
-                  'Adjust the arm angles',
-                  'Test the soil moisture sensor',
-                  'Program the final microcontroller code',
-                ].map((step, index) => (
-                  <li
-                    key={step}
-                    className="flex gap-5 border-b border-border py-4 last:border-b-0"
-                  >
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-
-                    <span className="text-sm text-muted-foreground">
-                      {step}
-                    </span>
-                  </li>
-                ))}
-
-              </ol>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* 05 Prototype */}
-        <section className="mt-24">
-
-          <p className="font-mono text-sm text-muted-foreground">
-            05 / PROTOTYPE
-          </p>
-
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-            The finished prototype
-          </h2>
-
-          <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
-            The prototype combines the mobile robot platform, Bluetooth
-            control, soil moisture sensing and an articulated arm into one
-            working demonstration.
-          </p>
-
-          <div className="relative mt-10 aspect-video overflow-hidden rounded-2xl border border-border">
-            <Image
-              src="/projects/soil-robot-showcase.png"
-              alt="Finished soil moisture inspection robot prototype"
-              fill
-              className="object-cover"
-            />
-          </div>
-
-        </section>
-
-        {/* 06 Challenges */}
-        <section className="mt-24">
-
-          <div className="grid gap-8 md:grid-cols-2">
-
-            <div>
-              <p className="font-mono text-sm text-muted-foreground">
-                06 / CHALLENGES
-              </p>
-
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
-                What the prototype revealed
-              </h2>
-
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                Building the physical prototype exposed several mechanical
-                and electrical limitations that would need to be addressed in
-                future iterations.
-              </p>
-            </div>
-
-            <div>
-
-              <ul className="divide-y divide-border border-y border-border">
-
-                <li className="py-5">
-                  <p className="font-medium">
-                    Structural durability
-                  </p>
-
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Some 3D-printed parts were breaking apart.
-                  </p>
-                </li>
-
-                <li className="py-5">
-                  <p className="font-medium">
-                    Sensor insertion force
-                  </p>
-
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    The arm could not provide enough force to insert the
-                    sensor into hard soil.
-                  </p>
-                </li>
-
-                <li className="py-5">
-                  <p className="font-medium">
-                    Servo stability
-                  </p>
-
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    The servo motors experienced jitter when powered by the
-                    battery.
-                  </p>
-                </li>
-
-              </ul>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* Future */}
-        <section className="mt-16">
-
-          <div className="rounded-2xl border border-border p-8 md:p-10">
-
-            <p className="font-mono text-xs text-muted-foreground">
-              NEXT ITERATION
-            </p>
-
-            <h3 className="mt-3 text-2xl font-semibold">
-              Improving the sensing mechanism
-            </h3>
-
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-              Future ideas included reinforcing and redesigning the arm,
-              introducing a vertical slider for direct sensor movement, and
-              adding additional sensors to enable autonomous movement through
-              a field.
-            </p>
-
-          </div>
-
-        </section>
-
-        {/* Closing */}
-        <section className="mt-24 border-t border-border pt-10">
-
-          <p className="font-mono text-xs text-muted-foreground">
-            SOIL MOISTURE INSPECTION ROBOT · WS23/24
-          </p>
-
-          <h2 className="mt-3 text-2xl font-semibold">
-            A physical prototype connecting sensing, control and mechanical
-            design.
-          </h2>
-
-          <Link
-            href="/#work"
-            className="mt-8 inline-flex font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            ← Back to selected projects
-          </Link>
-
-        </section>
-
+        </div>
       </div>
     </main>
   )

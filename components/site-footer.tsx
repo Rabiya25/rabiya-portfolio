@@ -1,10 +1,3 @@
 export function SiteFooter() {
-  return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-6 py-8 font-mono text-sm text-muted-foreground sm:flex-row">
-        <p>~/rabiya-basri — XR &amp; real-time 3D</p>
-        <p>© 2026 Rabiya Basri. All rights reserved.</p>
-      </div>
-    </footer>
-  )
+ return <footer className="border-t border-border bg-background"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-5 py-7 font-mono text-[9px] uppercase tracking-widest text-muted-foreground md:flex-row md:px-10"><p>Rabiya Basri / Software Engineer · C#/.NET · Unity</p><p>© 2026 Rabiya Basri. All rights reserved.</p></div></footer>
 }
