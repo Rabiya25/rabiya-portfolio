@@ -30,8 +30,8 @@ export default function RadiationLeakagePage() {
           <div className="grid grid-cols-2 gap-px border border-border bg-white/10">
             <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">PLATFORM</p><p className="mt-2 text-sm font-medium text-foreground">Magic Leap 2</p></div>
             <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">ENGINE</p><p className="mt-2 text-sm font-medium text-foreground">Unity / C#</p></div>
-            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">INTERACTION</p><p className="mt-2 text-sm font-medium text-foreground">Hand tracking</p></div>
-            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">REQUIREMENTS</p><p className="mt-2 text-sm font-medium text-foreground">Stakeholder requirements</p></div>
+            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">DATA PIPELINE</p><p className="mt-2 text-sm font-medium text-foreground">CSV → GLB assets</p></div>
+            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">XR INTERACTION</p><p className="mt-2 text-sm font-medium text-foreground">Hand tracking · Spatial UI</p></div>
           </div>
         </header>
 
@@ -42,7 +42,7 @@ export default function RadiationLeakagePage() {
             <a className="block hover:text-accent" href="#workflow">Workflow explorer</a>
             <a className="block hover:text-accent" href="#interaction">Spatial interaction</a>
             <a className="block hover:text-accent" href="#engineering">Engineering work</a>
-            <a className="block hover:text-accent" href="#requirements">Requirements</a>
+            <a className="block hover:text-accent" href="#engineering">Engineering approach</a>
           </div></aside>
 
           <div className="min-w-0 space-y-20">
@@ -90,10 +90,10 @@ export default function RadiationLeakagePage() {
             </section>
 
             <section id="requirements" className="scroll-mt-10">
-              <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>05</span><span className="h-px w-8 bg-accent/50" /><span>Stakeholder requirements</span></p>
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Translate operational needs into clear software requirements.</h2>
-              <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">The work involved understanding the intended inspection workflow and clarifying requirements with stakeholders. These requirements informed the application structure, the way measurement data was presented, and the interaction controls available in the AR environment.</p>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2"><div className="border border-border bg-card p-5"><p className="font-mono text-[10px] tracking-widest text-accent">01 / DATA PRESENTATION</p><p className="mt-3 text-sm leading-6 text-muted-foreground">Relate structured measurement data to the corresponding 3D collimator model.</p></div><div className="border border-border bg-card p-5"><p className="font-mono text-[10px] tracking-widest text-accent">02 / INTERACTION</p><p className="mt-3 text-sm leading-6 text-muted-foreground">Provide spatial controls for navigating and filtering the visualization in the intended workflow.</p></div></div>
+              <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>05</span><span className="h-px w-8 bg-accent/50" /><span>Project scope</span></p>
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">An AR workflow shaped around the inspection task.</h2>
+              <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">I worked with the project stakeholders to understand the intended inspection workflow and clarify the application requirements. Those discussions informed how measurement data was associated with the 3D model, which controls were needed, and how the spatial interface should support the task.</p>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2"><div className="border border-border bg-card p-5"><p className="font-mono text-[10px] tracking-widest text-accent">DATA HANDLING</p><p className="mt-3 text-sm leading-6 text-muted-foreground">Associate structured measurement records with the corresponding collimator geometry and 3D assets.</p></div><div className="border border-border bg-card p-5"><p className="font-mono text-[10px] tracking-widest text-accent">APPLICATION INTERACTION</p><p className="mt-3 text-sm leading-6 text-muted-foreground">Provide spatial controls for navigating the model and filtering measurement information.</p></div></div>
               <div className="mt-8 border border-accent/20 bg-accent/[.04] p-5 sm:p-7"><p className="font-mono text-[10px] tracking-widest text-accent">PROJECT CONTEXT</p><p className="mt-3 text-sm leading-7 text-foreground/75">This case study describes the non-confidential technical scope of the thesis. It excludes proprietary Siemens data, internal screenshots and real measurement values.</p></div>
             </section>
 
