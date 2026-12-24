@@ -6,10 +6,11 @@ import Image from 'next/image'
 import { ArrowUpRight, Cpu, ExternalLink, Sprout } from 'lucide-react'
 
 const PROJECTS = [
+  { title: 'University Website — Mobile UX Redesign', meta: 'HUMAN-COMPUTER INTERACTION · ACADEMIC PROJECT', category: 'UX', description: 'Redesigned a university website as a mobile UI, restructuring screens and navigation to create a clearer, easier-to-use experience.', tags: ['Figma', 'Mobile UI', 'Interaction Design'], href: '#contact' },
   { title: 'Radiation Leakage Visualization', meta: 'INDUSTRIAL XR · MASTER’S THESIS', category: 'AR', description: 'A Unity-based AR visualization system for collimator leakage measurements, connecting structured measurement data with an interactive 3D environment.', tags: ['Unity', 'C#', 'JSON', 'Magic Leap 2'], href: '#contact', featured: true },
   { title: 'VR Safety Training', meta: 'XR · IMMERSIVE LEARNING', category: 'VR', description: 'Converted an AR safety-training concept into a VR application using Unity and Oculus Quest 2, extending the experience across multiple training spaces.', tags: ['Unity', 'VR', 'C#', 'Oculus Quest 2'], image: '/projects/Hazard.png', href: '/projects/vr-safety' },
 ]
-const FILTERS = ['All', 'AR', 'VR']
+const FILTERS = ['All', 'AR', 'VR', 'UX']
 
 
 export function WorkSection() {
