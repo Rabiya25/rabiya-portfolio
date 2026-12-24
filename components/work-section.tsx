@@ -7,7 +7,7 @@ import { ArrowUpRight, Cpu, ExternalLink, Sprout } from 'lucide-react'
 
 const PROJECTS = [
   { title: 'University Website — Mobile UX Redesign', meta: 'HUMAN-COMPUTER INTERACTION · ACADEMIC PROJECT', category: 'UX', description: 'Redesigned a university website as a mobile UI, restructuring screens and navigation to create a clearer, easier-to-use experience.', tags: ['Figma', 'Mobile UI', 'Interaction Design'], href: '#contact' },
-  { title: 'Radiation Leakage Visualization', meta: 'INDUSTRIAL XR · MASTER’S THESIS', category: 'AR', description: 'A Unity-based AR visualization system for collimator leakage measurements, connecting structured measurement data with an interactive 3D environment.', tags: ['Unity', 'C#', 'JSON', 'Magic Leap 2'], href: '#contact', featured: true },
+  { title: 'Radiation Leakage Visualization', meta: 'INDUSTRIAL XR · MASTER’S THESIS', category: 'AR', description: 'A modular Unity/C# AR framework connecting CSV measurement data with GLB collimator assets, spatial UI, hand tracking and operator usability testing.', tags: ['Unity', 'C#', 'OpenXR', 'Magic Leap 2'], href: '/projects/radiation-leakage', featured: true },
   { title: 'VR Safety Training', meta: 'XR · IMMERSIVE LEARNING', category: 'VR', description: 'Converted an AR safety-training concept into a VR application using Unity and Oculus Quest 2, extending the experience across multiple training spaces.', tags: ['Unity', 'VR', 'C#', 'Oculus Quest 2'], image: '/projects/Hazard.png', href: '/projects/vr-safety' },
 ]
 const FILTERS = ['All', 'AR', 'VR', 'UX']
