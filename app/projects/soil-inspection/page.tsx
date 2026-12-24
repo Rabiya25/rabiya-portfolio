@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { SoilDebugExplorer } from '@/components/soil-debug-explorer'
 
 const facts = [
   ['PLATFORM', 'DFRobot Devastator · tracked chassis'],
@@ -16,33 +17,6 @@ const stages = [
   { id: '03', title: 'Control and actuation', detail: 'The controller maps commands to tracked-base movement and coordinated servo positions.' },
   { id: '04', title: 'Measurement', detail: 'The probe is positioned in the soil and the moisture sensor provides an analog reading.' },
   { id: '05', title: 'Feedback', detail: 'The measured value is processed and sent back to the phone for the operator.' },
-]
-
-const engineeringNotes = [
-  {
-    title: 'Serial communication and firmware upload',
-    problem: 'The Bluetooth module shared the controller serial pins used during firmware upload.',
-    response: 'The HC-08 had to be disconnected while uploading firmware, then reconnected for operation.',
-    area: 'INTEGRATION',
-  },
-  {
-    title: 'RX / TX signal mapping',
-    problem: 'The initial serial connection did not work because the RX and TX connections were crossed.',
-    response: 'Swapping the connections restored communication between the Bluetooth module and controller.',
-    area: 'DEBUGGING',
-  },
-  {
-    title: 'Coordinated arm movement',
-    problem: 'The two arm servos needed to move together to produce a controlled motion.',
-    response: 'Interpolated servo movement was used to coordinate the two positional servos.',
-    area: 'MOTION CONTROL',
-  },
-  {
-    title: 'Power and mechanical reliability',
-    problem: 'Servo jitter appeared when running from the battery, while some printed parts were fragile and the probe struggled in harder soil.',
-    response: 'These tests highlighted the need to review power delivery, reinforce the printed structure and consider a more direct vertical probe mechanism.',
-    area: 'HARDWARE / TESTING',
-  },
 ]
 
 function SectionLabel({ index, label }: { index: string; label: string }) {
@@ -165,13 +139,7 @@ export default function SoilInspectionPage() {
               <SectionLabel index="04" label="Testing and debugging" />
               <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Integration issues found through testing.</h2>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">Bringing the electronics and mechanical assembly together surfaced practical issues across serial communication, firmware upload, motion control and power delivery.</p>
-              <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
-                {engineeringNotes.map((note, i) => <article key={note.title} className="grid gap-4 py-6 md:grid-cols-[150px_1fr_1fr] md:gap-8">
-                  <div><span className="font-mono text-[10px] text-emerald-300">ISSUE 0{i + 1}</span><p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-slate-500">{note.area}</p></div>
-                  <div><h3 className="text-sm font-semibold text-slate-100">{note.title}</h3><p className="mt-2 text-sm leading-6 text-slate-400">{note.problem}</p></div>
-                  <div><p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Resolution / finding</p><p className="mt-2 text-sm leading-6 text-slate-300">{note.response}</p></div>
-                </article>)}
-              </div>
+              <SoilDebugExplorer />
               <p className="mt-5 text-xs leading-6 text-slate-500">The prototype was also tested outdoors in winter conditions. The tests helped identify limitations in probe insertion, printed-part durability and battery-powered servo stability.</p>
             </section>
 
