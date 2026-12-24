@@ -1,38 +1,17 @@
 export function AboutSection() {
+  const principles = [
+    ['01', 'Engineering first', 'I enjoy understanding how a system works, then building the software that makes it useful.'],
+    ['02', 'Human-centred interaction', 'I care about how people navigate complex tools, especially in spatial and industrial contexts.'],
+    ['03', 'From prototype to validation', 'I move between implementation, debugging and testing with the people who use the result.'],
+  ]
   return (
-    <section id="about" className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:py-28 lg:grid-cols-[1.05fr_.95fr]">
-        <div>
-          <p className="section-kicker font-mono text-xs">02 / ABOUT.MD</p>
-          <h2 className="mt-3 max-w-xl text-4xl font-bold tracking-tight text-balance md:text-5xl">I like building technology people can actually interact with.</h2>
-          <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
-            I’m a Software Engineer with an M.Sc. in Software Engineering from Hochschule Heilbronn.
-            My experience spans industrial software, data-driven visualization and immersive
-            applications, including internship, working-student and thesis work at Siemens Healthineers.
-          </p>
-          <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-            I’m drawn to problems where software connects with the physical or spatial world:
-            making engineering data easier to explore, designing clear interactions, and turning
-            technical concepts into working applications. I enjoy moving between implementation,
-            testing and understanding how people use what we build.
-          </p>
+    <section id="about" className="border-b border-border bg-[#eeeee8]">
+      <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+        <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
+          <div><p className="section-kicker font-mono text-[10px] uppercase tracking-[.18em]">01 / Profile</p><h2 className="mt-5 max-w-md text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Curious about the space between code and people.</h2></div>
+          <div><p className="max-w-3xl text-xl leading-relaxed tracking-tight text-foreground/90 md:text-2xl">My work sits at the intersection of software engineering, real-time 3D and interaction design.</p><p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">I completed my M.Sc. in Software Engineering at Hochschule Heilbronn and worked across internship, working-student and thesis roles at Siemens Healthineers. That experience gave me the opportunity to work on industrial software tools, data-driven 3D workflows and an augmented-reality visualization framework.</p><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">I also bring experience in Python-based data collection and platform quality operations. I like working across disciplines: understanding the technical constraints, building a considered solution and checking that it makes sense in practice.</p></div>
         </div>
-        <div className="space-y-7 lg:pt-12">
-          <div className="rounded-2xl border border-border bg-card/60 p-6">
-            <p className="font-mono text-[10px] tracking-[.18em] text-accent">WHAT I BRING</p>
-            <div className="mt-5 space-y-4">
-              {[
-                ['Build', 'C# / Unity applications and interactive XR experiences'],
-                ['Connect', 'Structured data, 3D content and real-time visualization'],
-                ['Improve', 'Usability testing, debugging and workflow optimization'],
-              ].map(([label, detail]) => <div key={label} className="grid gap-2 border-b border-border pb-4 last:border-0 last:pb-0 sm:grid-cols-[88px_1fr]">
-                <span className="font-mono text-xs text-accent">{label}</span>
-                <span className="text-sm leading-6 text-muted-foreground">{detail}</span>
-              </div>)}
-            </div>
-          </div>
-          <p className="font-mono text-[10px] leading-6 tracking-wide text-muted-foreground">CURRENT FOCUS <span className="text-accent">/</span> SOFTWARE ENGINEERING · XR · INTERACTIVE SYSTEMS</p>
-        </div>
+        <div className="mt-16 grid border-y border-border md:grid-cols-3">{principles.map(([n,title,desc],i)=><article key={n} className={`py-6 md:px-7 md:py-8 ${i!==2?'border-b border-border md:border-b-0 md:border-r':''} md:first:pl-0`}><p className="font-mono text-[10px] text-accent">{n} / APPROACH</p><h3 className="mt-4 text-lg font-semibold">{title}</h3><p className="mt-3 max-w-xs text-sm leading-6 text-muted-foreground">{desc}</p></article>)}</div>
       </div>
     </section>
   )
