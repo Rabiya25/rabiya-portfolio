@@ -9,35 +9,42 @@ type Line = { command?: string; output: string }
 const HELP = [
   'Available commands:',
   '  about       — a short introduction',
-  '  projects     — featured engineering work',
-  '  experience   — professional background',
-  '  stack        — technologies and tools',
-  '  contact      — ways to connect',
-  '  clear        — clear the terminal',
+  '  projects    — featured engineering work',
+  '  experience  — professional background',
+  '  education   — academic background',
+  '  stack       — technologies and tools',
+  '  contact     — ways to connect',
+  '  clear       — clear the terminal',
 ]
 
 const RESPONSES: Record<string, string[]> = {
   help: HELP,
   about: [
     'I’m Rabiya Basri, a Software Engineer with an M.Sc. in Software Engineering.',
-    'My work sits across Unity/C#, XR visualization, data workflows and interactive systems.',
+    'My experience spans industrial software, Unity/C#, XR visualisation, data workflows and platform operations.',
   ],
   projects: [
     '01  Soil Moisture Inspection Robot — embedded control, Bluetooth and a servo-driven probe.',
     '02  Radiation Leakage Visualization — Unity/C# AR visualization of measurement data.',
     '03  VR Safety Training — multi-environment VR training built with Unity and Oculus Quest 2.',
-    'Use the Selected Work section above to explore the case studies.',
+    'Use the Selected Work section to explore the case studies.',
   ],
   experience: [
-    'Siemens Healthineers — internship, working student and Master’s thesis.',
-    'TUM — Student Assistant, Data Mining (Python automation).',
-    'Accenture — Platform Experience Associate.',
+    'Siemens Healthineers (Jun 2024–Aug 2026): Intern, Working Student and Master’s Thesis — Unity/C#, .NET automation, AR and 3D engineering workflows.',
+    'Technical University of Munich (Oct 2023–Feb 2024): Student Assistant, Data Mining — Python, Selenium and automated data processing.',
+    'Accenture (Feb 2021–Feb 2023): Platform Experience Associate — quality analysis, content moderation and platform safety.',
+  ],
+  education: [
+    'M.Sc. Software Engineering — Hochschule Heilbronn (Mar 2023–Aug 2026), grade 1.3.',
+    'Bachelor of Computer Applications — The Oxford College of Science, Bangalore (Jul 2017–Sep 2020), CGPA 7/10.',
   ],
   stack: [
-    'XR & 3D       Unity · C# · OpenXR · Magic Leap 2 · Oculus Quest 2',
-    'Development   .NET · Python · JavaScript · TypeScript · SQL',
-    'Data          pandas · Selenium · BeautifulSoup · CSV / JSON',
-    'Design        Figma · interaction design · usability testing',
+    'Programming   C# · C++ · Python · .NET',
+    'XR & 3D       Unity · Unity URP · OpenXR · Magic Leap 2 · Oculus Quest 2',
+    'Data          Selenium · BeautifulSoup · pandas · Jupyter · CSV / JSON',
+    'Engineering   Data structures · Design patterns · modular architecture · debugging · performance optimization',
+    'Testing       Unity Test Framework · Edit/Play Mode · functional and integration testing',
+    'Tools         Git · Visual Studio · VS Code · Blender',
   ],
   contact: [
     'Email    rabiyabasri2025@gmail.com',
@@ -46,7 +53,7 @@ const RESPONSES: Record<string, string[]> = {
   ],
 }
 
-const QUICK_COMMANDS = ['help', 'projects', 'stack', 'experience', 'contact']
+const QUICK_COMMANDS = ['help', 'projects', 'experience', 'education', 'stack', 'contact']
 
 export function InteractiveTerminal() {
   const [history, setHistory] = useState<Line[]>([
@@ -80,12 +87,11 @@ export function InteractiveTerminal() {
   return (
     <section id="terminal" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <p className="section-kicker font-mono text-xs">05 / INTERACTIVE.SHELL</p>
+        <p className="section-kicker font-mono text-xs">07 / INTERACTIVE.SHELL</p>
         <div className="mt-3 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <h2 className="text-4xl font-bold tracking-tight text-balance md:text-5xl">Explore from the terminal.</h2>
-          <p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">A keyboard-friendly shortcut to the projects, tools and experience behind this portfolio.</p>
+          <p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">A keyboard-friendly shortcut to the projects, education, tools and experience behind this portfolio.</p>
         </div>
-
         <div className="terminal-window mt-10 overflow-hidden rounded-2xl">
           <div className="terminal-topbar flex items-center justify-between px-4 py-3">
             <div className="flex items-center gap-2"><span className="terminal-dot" /><span className="terminal-dot" /><span className="terminal-dot" /><span className="ml-2 font-mono text-[10px]">rabiya@portfolio: ~</span></div>
