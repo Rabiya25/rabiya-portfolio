@@ -25,10 +25,10 @@ export function HeroSection() {
             workflows into tools people can understand and use.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#work" className="interactive-button inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-xs font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5">
+            <a data-magnetic href="#work" className="interactive-button inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-xs font-semibold text-accent-foreground transition-transform hover:-translate-y-0.5">
               <Code2 className="h-4 w-4" /> Explore my work <ArrowUpRight className="h-4 w-4" />
             </a>
-            <a href="#contact" className="interactive-button inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-5 py-3 font-mono text-xs transition-colors hover:border-accent/60">
+            <a data-magnetic href="#contact" className="interactive-button inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-5 py-3 font-mono text-xs transition-colors hover:border-accent/60">
               <Mail className="h-4 w-4" /> Get in touch
             </a>
             <a href="https://www.linkedin.com/in/rabiya-basri-a4a38326b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="grid h-11 w-11 place-items-center rounded-full border border-border font-mono text-sm transition-colors hover:border-accent/60 hover:text-accent">in</a>
