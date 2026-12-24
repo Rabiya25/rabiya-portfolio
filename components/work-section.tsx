@@ -1,30 +1,50 @@
 'use client'
 
-import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowUpRight, Cpu, Sprout } from 'lucide-react'
+import { ArrowUpRight, Layers3 } from 'lucide-react'
 
 const PROJECTS = [
- {title:'Radiation Leakage Visualization',meta:'INDUSTRIAL XR · MASTER’S THESIS',category:'AR',description:'A modular Unity/C# AR framework connecting CSV measurement data with GLB collimator assets, spatial UI, hand tracking and operator usability testing.',tags:['Unity','C#','OpenXR','Magic Leap 2'],href:'/projects/radiation-leakage',kind:'case study'},
- {title:'VR Safety Training',meta:'XR · IMMERSIVE LEARNING',category:'VR',description:'A Unity VR experience with six training environments, reusable hazard interactions, portal-based room transitions and level navigation.',tags:['Unity','C#','Oculus Quest 2'],href:'/projects/vr-safety',image:'/projects/Hazard.png',kind:'case study'},
- {title:'University Website — Mobile UX Redesign',meta:'HUMAN-COMPUTER INTERACTION · ACADEMIC PROJECT',category:'UX',description:'Redesigned a university website as a mobile UI, restructuring screens and navigation to create a clearer, easier-to-use experience.',tags:['Figma','Mobile UI','Interaction Design'],href:'#contact',kind:'academic project'},
+  { number:'01', title:'Radiation Leakage Visualization', meta:'INDUSTRIAL XR · MASTER’S THESIS', category:'AR', description:'A modular Unity and C# application that brings measurement data and a 3D collimator model into an augmented-reality workflow on Magic Leap 2.', tags:['Unity','C#','OpenXR','Magic Leap 2'], href:'/projects/radiation-leakage', visual:'radiation' },
+  { number:'02', title:'VR Safety Training', meta:'XR · IMMERSIVE LEARNING', category:'VR', description:'A VR safety-training experience connecting six environments through reusable hazard interactions, room transitions and level navigation.', tags:['Unity','C#','Oculus Quest 2'], href:'/projects/vr-safety', image:'/projects/Rooms.png' },
+  { number:'03', title:'Soil Moisture Inspection Robot', meta:'EMBEDDED SYSTEMS · GROUP PROJECT', category:'ROBOTICS', description:'A Bluetooth-controlled tracked robot with a 3D-printed arm, coordinated servo movement and a soil-moisture probe.', tags:['Arduino C++','Bluetooth UART','Fusion 360'], href:'/projects/soil-inspection', image:'/projects/soil-robot-showcase.png' },
+  { number:'04', title:'University Website — Mobile UX Redesign', meta:'HUMAN-COMPUTER INTERACTION · ACADEMIC PROJECT', category:'UX', description:'A Figma-based mobile UI redesign exploring clearer screen structure, navigation and ease of use for a university website.', tags:['Figma','Mobile UI','Interaction Design'], href:'/projects/university-ux', visual:'ux' },
 ]
-const FILTERS=['All','AR','VR','UX']
 
 export function WorkSection() {
- const [filter,setFilter]=useState('All')
- const visible=useMemo(()=>PROJECTS.filter(project=>filter==='All'||project.category===filter),[filter])
- return <section id="work" className="border-b border-border"><div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
-  <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="section-kicker font-mono text-[10px] uppercase tracking-[.18em]">02 / Selected work</p><h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">A closer look at how things are made.</h2></div><p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">Engineering projects, from interactive prototypes to industrial visualization systems.</p></div>
-  <article className="mt-12 grid overflow-hidden border border-border bg-card lg:grid-cols-[1.1fr_.9fr]">
-   <Link href="/projects/soil-inspection" className="group relative block min-h-[300px] overflow-hidden bg-[#17212b] lg:min-h-[560px]"><Image src="/projects/soil-robot-showcase.png" alt="Soil moisture inspection robot prototype" fill sizes="(max-width: 1024px) 100vw, 55vw" priority className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"/><div className="absolute inset-0 bg-gradient-to-t from-[#101923]/80 via-transparent to-transparent"/><span className="absolute left-5 top-5 border border-white/30 bg-black/25 px-3 py-2 font-mono text-[9px] uppercase tracking-widest text-white backdrop-blur">Featured engineering project</span><div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white"><div><p className="font-mono text-[9px] tracking-widest text-white/65">ROBOTICS / EMBEDDED SYSTEMS</p><h3 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">Soil Moisture<br/>Inspection Robot</h3></div><span className="grid h-11 w-11 place-items-center border border-white/40 transition-colors group-hover:bg-white group-hover:text-[#17212b]"><ArrowUpRight className="h-5 w-5"/></span></div></Link>
-   <div className="flex flex-col justify-between p-6 sm:p-9 lg:p-11"><div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-accent">01 / Robotics & embedded systems</p><h3 className="mt-4 max-w-md text-3xl font-semibold leading-tight tracking-tight">A physical prototype built around sensing, movement and control.</h3><p className="mt-5 text-sm leading-7 text-muted-foreground">A group project combining a tracked mobile platform, Bluetooth phone control, soil-moisture sensing and a servo-driven inspection arm. The case study documents the system configuration, mechanical decisions and the problems encountered during testing.</p><div className="mt-6 flex flex-wrap gap-2">{['Romeo V1','HC-08 Bluetooth','Servo motors','Soil moisture sensor','Fusion 360','3D printing'].map(tag=><span key={tag} className="border border-border px-3 py-1.5 font-mono text-[9px] text-muted-foreground">{tag}</span>)}</div></div><div className="mt-9 border-t border-border pt-5"><div className="grid grid-cols-2 gap-4"><div><p className="font-mono text-[9px] text-muted-foreground">SYSTEM</p><p className="mt-1 text-sm font-medium">Embedded + mechanical</p></div><div><p className="font-mono text-[9px] text-muted-foreground">FORMAT</p><p className="mt-1 text-sm font-medium">Physical prototype</p></div></div><Link href="/projects/soil-inspection" className="mt-7 inline-flex items-center gap-2 text-xs font-semibold text-accent hover:gap-3">Explore the engineering case study <ArrowUpRight className="h-4 w-4"/></Link></div></div>
-  </article>
-  <div className="mt-20 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="font-mono text-[10px] uppercase tracking-[.18em] text-accent">02 / More selected projects</p><h3 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">Different problems. Different tools.</h3></div><div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">{FILTERS.map(item=><button key={item} type="button" onClick={()=>setFilter(item)} aria-pressed={filter===item} className={`border px-4 py-2 font-mono text-[10px] uppercase tracking-wider transition-colors ${filter===item?'border-accent bg-accent text-white':'border-border text-muted-foreground hover:border-accent hover:text-accent'}`}>{item==='All'?'All work':item}</button>)}</div></div>
-  <div className="mt-7 grid gap-5 md:grid-cols-2">{visible.map((project,index)=><Link key={project.title} href={project.href} data-tilt className="project-card group flex min-h-full flex-col overflow-hidden border border-border bg-card">
-   <div className="relative aspect-[16/8] overflow-hidden bg-[#e8e9e5]">{project.image?<Image src={project.image} alt={project.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"/>:<div className="flex h-full items-center justify-between p-7"><span className="font-mono text-5xl font-semibold tracking-tighter text-[#c5cad1]">0{index+2}</span><span className="grid h-14 w-14 place-items-center border border-[#c5cad1] text-[#75808a]"><Cpu className="h-6 w-6"/></span></div>}<span className="absolute left-4 top-4 bg-background/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-foreground">{project.category} / {project.kind}</span></div>
-   <div className="flex flex-1 flex-col p-6"><p className="font-mono text-[9px] tracking-[.15em] text-accent">{project.meta}</p><div className="mt-3 flex items-start justify-between gap-4"><h4 className="text-xl font-semibold tracking-tight">{project.title}</h4><ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-accent"/></div><p className="mt-4 text-sm leading-7 text-muted-foreground">{project.description}</p><div className="mt-5 flex flex-wrap gap-2">{project.tags.map(tag=><span key={tag} className="border border-border px-2.5 py-1 font-mono text-[9px] text-muted-foreground">{tag}</span>)}</div><span className="mt-7 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-accent">{project.href==='#contact'?'Discuss this project':'Read the case study'} <ArrowUpRight className="h-3.5 w-3.5"/></span></div>
-  </Link>)}</div>
- </div></section>
+  return (
+    <section id="work" className="border-b border-border">
+      <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div><p className="section-kicker font-mono text-[10px] uppercase tracking-[.18em]">02 / Selected work</p><h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Projects built by exploring how things work.</h2></div>
+          <p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">A selection across software engineering, spatial computing, robotics and interaction design. Open a project to explore the process and technical details.</p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {PROJECTS.map(project => (
+            <Link key={project.number} href={project.href} className="project-card group flex h-full flex-col overflow-hidden border border-border bg-card">
+              <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+                {project.image ? <Image src={project.image} alt={project.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.035]" /> : (
+                  <div className="relative flex h-full items-center justify-center overflow-hidden bg-[#e9edf5]">
+                    <div className="absolute inset-6 border border-[#244ed8]/15" /><div className="absolute inset-12 border border-[#244ed8]/20" />
+                    <div className="absolute h-40 w-40 rounded-full border border-[#244ed8]/25" /><div className="absolute h-24 w-24 rounded-full border border-[#244ed8]/35" />
+                    <div className="relative grid h-16 w-16 place-items-center border border-[#244ed8]/35 bg-white/70 text-[#244ed8]"><Layers3 className="h-7 w-7" /></div>
+                    <span className="absolute bottom-4 right-5 font-mono text-[9px] uppercase tracking-[.2em] text-[#244ed8]/60">{project.visual === 'radiation' ? 'Spatial data / AR' : 'Mobile interface / UX'}</span>
+                  </div>
+                )}
+                <span className="absolute left-4 top-4 border border-border/70 bg-background/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-widest text-foreground">{project.category}</span>
+                <span className="absolute bottom-4 right-4 grid h-10 w-10 place-items-center border border-white/70 bg-black/20 text-white backdrop-blur transition-colors group-hover:bg-white group-hover:text-foreground"><ArrowUpRight className="h-5 w-5" /></span>
+              </div>
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <p className="font-mono text-[9px] tracking-[.15em] text-accent">{project.number} / {project.meta}</p>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight">{project.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{project.description}</p>
+                <div className="mt-5 flex flex-wrap gap-2">{project.tags.map(tag => <span key={tag} className="border border-border px-2.5 py-1 font-mono text-[9px] text-muted-foreground">{tag}</span>)}</div>
+                <span className="mt-7 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-accent">View project details <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }
