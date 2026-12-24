@@ -51,7 +51,7 @@ export default function RadiationLeakagePage() {
               <div className="grid gap-8 xl:grid-cols-[1fr_.85fr]">
                 <div><h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Make engineering measurements explorable in spatial context.</h2>
                   <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">The thesis focused on an AR framework for visualizing radiation leakage measurements around a 3D collimator model. The application brought measurement data and 3D assets into one spatial workflow, with controls for inspecting the visualization.</p>
-                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The work combined Unity application development, data and asset integration, spatial interface design, hand tracking and usability testing with operators in the intended use context.</p>
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The work combined Unity application development, data and asset integration, spatial interface design and hand tracking, guided by stakeholder requirements for the intended inspection workflow.</p>
                 </div>
                 <div className="border border-border bg-card p-5">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Project capabilities</p>
@@ -84,7 +84,7 @@ export default function RadiationLeakagePage() {
                   ['Unity and C#', 'Developed a modular AR application and integrated the visualization workflow.'],
                   ['Data and assets', 'Connected CSV measurement data with GLB assets for use in the 3D environment.'],
                   ['XR runtime', 'Worked with OpenXR, XR Interaction Toolkit, Magic Leap SDK and Android plugins.'],
-                  ['Testing', 'Validated the application and interaction flow, including usability testing with operators.'],
+                  ['Stakeholder requirements', 'Clarified the intended inspection workflow and translated operational needs into application behaviour and interaction requirements.']
                 ].map(([label, detail], index) => <div key={label} className="grid gap-3 py-5 md:grid-cols-[180px_1fr]"><p className="font-mono text-xs text-accent">{String(index + 1).padStart(2, '0')} / {label}</p><p className="text-sm leading-7 text-muted-foreground">{detail}</p></div>)}
               </div>
             </section>
