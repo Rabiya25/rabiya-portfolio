@@ -42,12 +42,12 @@ const stages = [
   },
   {
     id: '05',
-    title: 'Validate with operators',
-    label: 'USABILITY',
+    title: 'Stakeholder requirements',
+    label: 'REQUIREMENTS',
     icon: Hand,
-    detail: 'The application was tested with operators in the intended use context. This brought usability feedback into the validation of the interaction and visualization workflow.',
-    output: 'Operator usability feedback',
-    responsibility: 'Usability testing and validation',
+    detail: 'The intended inspection workflow and stakeholder requirements informed the application behaviour, data presentation and spatial interaction controls.',
+    output: 'Clarified workflow and application requirements',
+    responsibility: 'Requirements clarification and implementation alignment',
   },
 ]
 
