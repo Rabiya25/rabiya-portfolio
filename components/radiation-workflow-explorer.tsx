@@ -70,7 +70,7 @@ export function RadiationWorkflowExplorer() {
           {stages.map((item, index) => {
             const StageIcon = item.icon
             return (
-              <button key={item.id} type="button" onClick={() => setActive(index)} aria-pressed={active === index} className={`group flex w-full items-center gap-3 rounded-sm px-3 py-3 text-left transition-colors ${active === index ? 'bg-accent/10 text-accent' : 'text-muted-foreground hover:bg-white/[.04] hover:text-accent'}`}>
+              <button key={item.id} type="button" onClick={() => setActive(index)} aria-pressed={active === index} className={`group flex w-full items-center gap-3 rounded-sm px-3 py-3 text-left transition-colors ${active === index ? 'bg-accent/10 text-accent' : 'text-muted-foreground hover:bg-muted hover:text-accent'}`}>
                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-sm border ${active === index ? 'border-accent/40 bg-accent/10' : 'border-border bg-muted/40'}`}><StageIcon className="h-4 w-4" /></span>
                 <span className="min-w-0 flex-1"><span className="block font-mono text-[9px] tracking-wider opacity-60">{item.id} / {item.label}</span><span className="mt-1 block text-sm font-medium">{item.title}</span></span>
                 <ArrowRight className={`h-4 w-4 transition-transform ${active === index ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-70'}`} />
@@ -84,7 +84,7 @@ export function RadiationWorkflowExplorer() {
               <span className="font-mono text-[10px] tracking-[.16em] text-accent">STAGE {stage.id}</span>
               <Icon className="h-5 w-5 text-accent/70" />
             </div>
-            <h3 className="mt-5 text-2xl font-semibold tracking-tight text-white">{stage.title}</h3>
+            <h3 className="mt-5 text-2xl font-semibold tracking-tight text-foreground">{stage.title}</h3>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">{stage.detail}</p>
           </div>
           <div className="mt-8 grid gap-3 border-t border-border pt-5 sm:grid-cols-2">
