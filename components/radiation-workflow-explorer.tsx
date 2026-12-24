@@ -42,12 +42,12 @@ const stages = [
   },
   {
     id: '05',
-    title: 'Stakeholder requirements',
-    label: 'REQUIREMENTS',
+    title: 'Application integration',
+    label: 'XR INTEGRATION',
     icon: ClipboardList,
-    detail: 'The intended inspection workflow and stakeholder requirements informed the application behaviour, data presentation and spatial interaction controls.',
-    output: 'Clarified workflow and application requirements',
-    responsibility: 'Requirements clarification and implementation alignment',
+    detail: 'The application brought together the measurement-data workflow, 3D assets, spatial controls and hand tracking within the Magic Leap 2 runtime.',
+    output: 'Integrated AR application workflow',
+    responsibility: 'Unity application integration and XR implementation',
   },
 ]
 
