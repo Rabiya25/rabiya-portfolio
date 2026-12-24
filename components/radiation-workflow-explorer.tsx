@@ -9,7 +9,7 @@ const stages = [
     title: 'Measurement data',
     label: 'CSV INPUT',
     icon: Layers3,
-    detail: 'Structured measurement data entered the workflow as CSV. Keeping the measurements separate from the 3D presentation made the visualization workflow easier to update.',
+    detail: 'The application imports leakage measurements from CSV files selected on the Magic Leap 2 device. The data is parsed, validated and normalized before visualization.',
     output: 'Structured measurement records',
     responsibility: 'Data preparation and integration',
   },
@@ -18,7 +18,7 @@ const stages = [
     title: 'Asset preparation',
     label: '3D ASSETS',
     icon: Scan,
-    detail: 'The collimator model and measurement data were brought together through a workflow that connected CSV measurements with GLB assets.',
+    detail: 'The collimator geometry is loaded separately from a GLB file selected on the device. It provides the digital spatial reference for the measurement visualization; the CSV and GLB remain separate runtime inputs.',
     output: 'GLB model assets linked to measurement data',
     responsibility: 'Runtime asset and data integration',
   },
@@ -27,25 +27,25 @@ const stages = [
     title: 'Spatial visualization',
     label: 'UNITY / MAGIC LEAP 2',
     icon: Layers3,
-    detail: 'A modular Unity and C# application presented the collimator in an augmented-reality environment on Magic Leap 2, using OpenXR and the XR Interaction Toolkit.',
+    detail: 'A modular Unity and C# application maps angular measurement coordinates onto a spherical visualization around the digital collimator model, and renders the result in Magic Leap 2 using OpenXR.',
     output: 'Interactive 3D collimator visualization',
     responsibility: 'Application structure and XR integration',
   },
   {
     id: '04',
     title: 'Explore and filter',
-    label: 'SPATIAL UI',
+    label: 'CONTROLLER UI',
     icon: SlidersHorizontal,
-    detail: 'Threshold-based filtering and repositionable world-space panels helped users inspect the visualization. Hand tracking supported interaction with the spatial interface.',
+    detail: 'A virtual keypad provides threshold input; controller touchpad input scales the visualization, controller-based ray interaction operates the UI, and a grab handle repositions the world-space panel.',
     output: 'Repositionable panels and threshold-based filtering',
-    responsibility: 'Spatial interaction design',
+    responsibility: 'Controller interaction and world-space UI',
   },
   {
     id: '05',
     title: 'Application integration',
-    label: 'XR INTEGRATION',
+    label: 'STANDALONE APP',
     icon: ClipboardList,
-    detail: 'The application brought together the measurement-data workflow, 3D assets, spatial controls and hand tracking within the Magic Leap 2 runtime.',
+    detail: 'The standalone application integrates on-device CSV and GLB loading, measurement parsing and normalization, spherical spatial mapping, mesh rendering and controller-based interaction.',
     output: 'Integrated AR application workflow',
     responsibility: 'Unity application integration and XR implementation',
   },
@@ -63,7 +63,7 @@ export function RadiationWorkflowExplorer() {
           <p className="font-mono text-[10px] tracking-[.18em] text-accent">INTERACTIVE WORKFLOW EXPLORER</p>
           <p className="mt-1 text-xs text-muted-foreground">Select a stage to inspect the system flow.</p>
         </div>
-        <span className="rounded-full border border-border px-3 py-1 font-mono text-[10px] text-muted-foreground">CONCEPTUAL FLOW</span>
+        <span className="rounded-full border border-border px-3 py-1 font-mono text-[10px] text-muted-foreground">IMPLEMENTED SYSTEM FLOW</span>
       </div>
       <div className="grid md:grid-cols-[.9fr_1.1fr]">
         <div className="border-b border-border p-3 md:border-b-0 md:border-r">
