@@ -1,23 +1,23 @@
 const SKILL_GROUPS = [
   {
-    title: 'XR, 3D & INTERACTION',
-    items: ['Unity', 'C#', 'OpenXR', 'Magic Leap 2', 'Oculus Quest 2', 'Hand Tracking', 'AR / VR Development', '3D Visualization'],
+    title: 'XR, 3D & SPATIAL INTERACTION',
+    items: ['AR / MR / VR', 'Unity', 'C#', 'Unity URP', 'OpenXR', 'XR Interaction Toolkit', 'Magic Leap 2', 'Oculus Quest 2', 'Hand Tracking', 'Spatial UI', 'World-Space Interfaces'],
   },
   {
-    title: 'SOFTWARE DEVELOPMENT',
-    items: ['.NET', 'Python', 'JavaScript', 'TypeScript', 'HTML / CSS', 'SQL'],
+    title: 'UX & INTERACTION DESIGN',
+    items: ['Interaction Design', 'Spatial Interaction', 'Operator Usability Testing', 'User-Focused Prototyping', 'Reusable Interaction Patterns', 'Requirements Clarification', 'Figma'],
   },
   {
-    title: 'DATA & AUTOMATION',
-    items: ['pandas', 'Selenium', 'BeautifulSoup', 'CSV / JSON Workflows', 'Jupyter', 'Google Colab'],
+    title: 'SOFTWARE & ENGINEERING',
+    items: ['C#', 'C++', 'Python', '.NET', 'Modular Architecture', 'Data Structures & Algorithms', 'Design Patterns', 'Debugging', 'Performance Profiling'],
   },
   {
-    title: '3D & PROTOTYPING',
-    items: ['GLB / glTF', 'Runtime Asset Loading', 'Fusion 360', '3D Printing', 'CAD Integration'],
+    title: '3D, DATA & PROTOTYPING',
+    items: ['Blender', 'CAD / GLB / glTF', 'Runtime Asset Loading', 'Real-Time 3D Visualisation', 'Fusion 360', '3D Printing', 'Selenium', 'pandas', 'CSV / JSON'],
   },
   {
-    title: 'DESIGN & VALIDATION',
-    items: ['Figma', 'Interaction Design', 'Usability Testing', 'Git', 'Visual Studio', 'QA & Debugging'],
+    title: 'TESTING & DEVELOPMENT TOOLS',
+    items: ['Unity Test Framework', 'Edit Mode Testing', 'Play Mode Testing', 'Functional Testing', 'Integration Testing', 'Software Validation', 'Git', 'Visual Studio', 'Visual Studio Code'],
   },
 ]
 
@@ -28,7 +28,7 @@ export function SkillsSection() {
         <p className="section-kicker font-mono text-xs">04 / TOOLKIT.YML</p>
         <div className="mt-3 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <h2 className="text-4xl font-bold tracking-tight text-balance md:text-5xl">A practical, cross-disciplinary toolkit.</h2>
-          <p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">Grouped by the kind of work I use these tools for — not just a long keyword list.</p>
+          <p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">Technical development, spatial UX, prototyping and software quality.</p>
         </div>
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, index) => (
