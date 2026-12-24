@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { ArrowUpRight, Cpu, Droplets, ExternalLink, Sprout } from 'lucide-react'
 
 const PROJECTS = [
-  { title: 'Radiation Leakage Visualization', meta: 'INDUSTRIAL XR · MASTER’S THESIS', category: 'XR', description: 'A Unity-based AR visualization system for collimator leakage measurements, connecting structured measurement data with an interactive 3D environment.', tags: ['Unity', 'C#', 'JSON', 'Magic Leap 2'], image: '/projects/Hazard.png', href: '#contact', featured: true },
+  { title: 'Radiation Leakage Visualization', meta: 'INDUSTRIAL XR · MASTER’S THESIS', category: 'XR', description: 'A Unity-based AR visualization system for collimator leakage measurements, connecting structured measurement data with an interactive 3D environment.', tags: ['Unity', 'C#', 'JSON', 'Magic Leap 2'], href: '#contact', featured: true },
   { title: 'VR Safety Training', meta: 'XR · IMMERSIVE LEARNING', category: 'XR', description: 'Converted an AR safety-training concept into a VR application using Unity and Oculus Quest 2, extending the experience across multiple training spaces.', tags: ['Unity', 'VR', 'C#', 'Oculus Quest 2'], image: '/projects/Office.png', href: '/projects/vr-safety' },
   { title: 'Kumo Library', meta: 'CLOUD · INFRASTRUCTURE', category: 'Software', description: 'A cloud and infrastructure project involving AWS, Terraform and Docker.', tags: ['AWS', 'Terraform', 'Docker'], href: 'https://github.com/Rabiya25' },
 ]
