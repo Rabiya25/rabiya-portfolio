@@ -28,10 +28,10 @@ export default function RadiationLeakagePage() {
             <div className="mt-8 flex flex-wrap gap-2">{stack.map(item => <span key={item} className="rounded-full border border-border bg-muted/40 px-3 py-1.5 font-mono text-[10px] text-foreground/75">{item}</span>)}</div>
           </div>
           <div className="grid grid-cols-2 gap-px border border-border bg-white/10">
-            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">PLATFORM</p><p className="mt-2 text-sm text-white">Magic Leap 2</p></div>
-            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">ENGINE</p><p className="mt-2 text-sm text-white">Unity / C#</p></div>
-            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">INTERACTION</p><p className="mt-2 text-sm text-white">Hand tracking</p></div>
-            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">VALIDATION</p><p className="mt-2 text-sm text-white">Operator usability testing</p></div>
+            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">PLATFORM</p><p className="mt-2 text-sm font-medium text-foreground">Magic Leap 2</p></div>
+            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">ENGINE</p><p className="mt-2 text-sm font-medium text-foreground">Unity / C#</p></div>
+            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">INTERACTION</p><p className="mt-2 text-sm font-medium text-foreground">Hand tracking</p></div>
+            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">REQUIREMENTS</p><p className="mt-2 text-sm font-medium text-foreground">Stakeholder requirements</p></div>
           </div>
         </header>
 
@@ -42,7 +42,7 @@ export default function RadiationLeakagePage() {
             <a className="block hover:text-accent" href="#workflow">Workflow explorer</a>
             <a className="block hover:text-accent" href="#interaction">Spatial interaction</a>
             <a className="block hover:text-accent" href="#engineering">Engineering work</a>
-            <a className="block hover:text-accent" href="#validation">Validation</a>
+            <a className="block hover:text-accent" href="#requirements">Requirements</a>
           </div></aside>
 
           <div className="min-w-0 space-y-20">
@@ -89,11 +89,12 @@ export default function RadiationLeakagePage() {
               </div>
             </section>
 
-            <section id="validation" className="scroll-mt-10">
-              <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>05</span><span className="h-px w-8 bg-accent/50" /><span>Validation and reflection</span></p>
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Test the interaction in the context where it matters.</h2>
-              <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">The work included usability testing with operators in the intended use context. This was important because the success of an AR visualization depends not only on rendering the model and data, but also on whether people can understand and interact with the information in the spatial environment.</p>
-              <div className="mt-8 border border-accent/20 bg-accent/[.04] p-5 sm:p-7"><p className="font-mono text-[10px] tracking-widest text-accent">PROJECT CONTEXT</p><p className="mt-3 text-sm leading-7 text-foreground/75">This case study describes the non-confidential technical scope of the thesis. It intentionally excludes proprietary Siemens data, internal screenshots and real measurement values.</p></div>
+            <section id="requirements" className="scroll-mt-10">
+              <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>05</span><span className="h-px w-8 bg-accent/50" /><span>Stakeholder requirements</span></p>
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Translate operational needs into clear software requirements.</h2>
+              <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">The work involved understanding the intended inspection workflow and clarifying requirements with stakeholders. These requirements informed the application structure, the way measurement data was presented, and the interaction controls available in the AR environment.</p>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2"><div className="border border-border bg-card p-5"><p className="font-mono text-[10px] tracking-widest text-accent">01 / DATA PRESENTATION</p><p className="mt-3 text-sm leading-6 text-muted-foreground">Relate structured measurement data to the corresponding 3D collimator model.</p></div><div className="border border-border bg-card p-5"><p className="font-mono text-[10px] tracking-widest text-accent">02 / INTERACTION</p><p className="mt-3 text-sm leading-6 text-muted-foreground">Provide spatial controls for navigating and filtering the visualization in the intended workflow.</p></div></div>
+              <div className="mt-8 border border-accent/20 bg-accent/[.04] p-5 sm:p-7"><p className="font-mono text-[10px] tracking-widest text-accent">PROJECT CONTEXT</p><p className="mt-3 text-sm leading-7 text-foreground/75">This case study describes the non-confidential technical scope of the thesis. It excludes proprietary Siemens data, internal screenshots and real measurement values.</p></div>
             </section>
 
             <footer className="flex flex-col justify-between gap-4 border-t border-border pt-7 sm:flex-row sm:items-center"><div><p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">End of case study</p><p className="mt-2 text-sm text-foreground/75">AR Framework for Radiation Leakage Visualization</p></div><Link href="/#work" className="inline-flex items-center gap-2 text-sm text-accent transition-colors hover:text-accent">Back to selected work <ArrowUpRight className="h-4 w-4" /></Link></footer>
