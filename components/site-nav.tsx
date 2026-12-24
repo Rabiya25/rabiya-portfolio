@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -38,8 +39,8 @@ export function SiteNav() {
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#top" className="font-mono text-sm font-semibold tracking-tight"><span className="text-accent">RB</span> / rabiya-basri</a>
-          <ul className="hidden items-center gap-7 md:flex">
-            {NAV_LINKS.map(link => <li key={link.href}><a href={link.href} className="font-mono text-xs text-muted-foreground transition-colors hover:text-accent">{link.label.toLowerCase()}</a></li>)}
+          <ul className="hidden items-center gap-6 lg:flex">
+            {NAV_LINKS.map(link => <li key={link.href}><a href={link.href} className="font-mono text-[11px] text-muted-foreground transition-colors hover:text-accent">{link.label.toLowerCase()}</a></li>)}
           </ul>
           <button onClick={() => { setQuery(''); setOpen(true) }} className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:border-accent/60 hover:text-accent" aria-label="Open command palette">
             <Command className="h-3.5 w-3.5" /><span className="hidden sm:inline">Command</span><kbd className="rounded border border-border px-1.5 py-0.5">⌘ K</kbd>
