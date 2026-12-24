@@ -7,7 +7,6 @@ export function InteractiveEffects() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
-    // Reveal content as it enters the viewport.
     const revealTargets = Array.from(document.querySelectorAll<HTMLElement>(
       'main section > div > *, main section article, main section h2'
     ))
@@ -28,7 +27,6 @@ export function InteractiveEffects() {
       })
     }
 
-    // Reading progress and global pointer spotlight.
     let frame = 0
     const updateScroll = () => {
       cancelAnimationFrame(frame)
@@ -40,15 +38,15 @@ export function InteractiveEffects() {
       })
     }
     const updatePointer = (event: PointerEvent) => {
-      document.documentElement.style.setProperty('--cursor-x', `${event.clientX}px`)
-      document.documentElement.style.setProperty('--cursor-y', `${event.clientY}px`)
+      const root = document.documentElement
+      root.style.setProperty('--cursor-x', `${event.clientX}px`)
+      root.style.setProperty('--cursor-y', `${event.clientY}px`)
     }
     window.addEventListener('scroll', updateScroll, { passive: true })
     window.addEventListener('resize', updateScroll)
     updateScroll()
     if (finePointer && !reducedMotion) window.addEventListener('pointermove', updatePointer, { passive: true })
 
-    // Gentle magnetic response for primary calls to action.
     const magnets = finePointer && !reducedMotion
       ? Array.from(document.querySelectorAll<HTMLElement>('[data-magnetic]'))
       : []
@@ -80,6 +78,7 @@ export function InteractiveEffects() {
   return (
     <>
       <div className="reading-progress" aria-hidden="true" />
+      <div className="pointer-trail" aria-hidden="true" />
       <div className="pointer-aura" aria-hidden="true" />
     </>
   )
