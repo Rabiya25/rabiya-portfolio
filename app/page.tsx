@@ -5,6 +5,7 @@ import { AboutSection } from '@/components/about-section'
 import { ExperienceSection } from '@/components/experience-section'
 import { SkillsSection } from '@/components/skills-section'
 import { EducationSection } from '@/components/education-section'
+import { InteractiveTerminal } from '@/components/interactive-terminal'
 import { ContactSection } from '@/components/contact-section'
 import { SiteFooter } from '@/components/site-footer'
 
@@ -19,6 +20,7 @@ export default function Page() {
         <ExperienceSection />
         <SkillsSection />
         <EducationSection />
+        <InteractiveTerminal />
         <ContactSection />
       </main>
       <SiteFooter />
