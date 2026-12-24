@@ -32,13 +32,13 @@ export function SkillsSection() {
         </div>
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, index) => (
-            <article key={group.title} className="rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-accent/40">
+            <article key={group.title} data-tilt className="interactive-glow rounded-2xl border border-border bg-card/50 p-6 transition-colors hover:border-accent/40">
               <div className="flex items-center justify-between">
                 <h3 className="font-mono text-[10px] tracking-[.14em] text-accent">{group.title}</h3>
                 <span className="font-mono text-[10px] text-muted-foreground/60">0{index + 1}</span>
               </div>
               <ul className="mt-5 flex flex-wrap gap-2">
-                {group.items.map(item => <li key={item} className="rounded-lg border border-border bg-background/70 px-3 py-2 text-xs text-foreground/80">{item}</li>)}
+                {group.items.map(item => <li key={item} className="interactive-chip rounded-lg border border-border bg-background/70 px-3 py-2 text-xs text-foreground/80">{item}</li>)}
               </ul>
             </article>
           ))}
