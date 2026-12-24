@@ -9,6 +9,7 @@ const facts = [
   ['MECHANISM', 'Fusion 360 · 3D-printed two-segment arm'],
   ['ACTUATION', 'Two synchronised positional servos'],
   ['SENSING', 'Soil-moisture probe · analog input'],
+  ['SOFTWARE', 'Arduino C++ · PlatformIO'],
 ]
 
 const stages = [
@@ -16,7 +17,7 @@ const stages = [
   { id: '02', title: 'Serial communication', detail: 'The HC-08 module passes the received command to the controller over UART.' },
   { id: '03', title: 'Control and actuation', detail: 'The controller maps commands to tracked-base movement and coordinated servo positions.' },
   { id: '04', title: 'Measurement', detail: 'The probe is positioned in the soil and the moisture sensor provides an analog reading.' },
-  { id: '05', title: 'Feedback', detail: 'The measured value is processed and sent back to the phone for the operator.' },
+  { id: '05', title: 'Feedback', detail: 'The analog sensor reading is classified into moisture states and streamed back to the phone.' },
 ]
 
 function SectionLabel({ index, label }: { index: string; label: string }) {
@@ -74,7 +75,7 @@ export default function SoilInspectionPage() {
                 <div>
                   <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Connecting remote operation with physical measurement.</h2>
                   <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">The project combined a tracked mobile platform with a custom arm designed to position a soil-moisture probe. A phone provided remote commands, while the embedded controller handled movement and sensor interaction.</p>
-                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The work crossed mechanical design, embedded programming and system integration. Field testing exposed practical constraints that were not obvious during initial assembly.</p>
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">This was a group project combining mechanical design, embedded programming and system integration. Outdoor testing in winter conditions exposed practical constraints that were not obvious during initial assembly.</p>
                 </div>
                 <div className="border border-border bg-card">
                   <div className="border-b border-border px-5 py-4"><p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">System configuration</p></div>
@@ -131,7 +132,7 @@ export default function SoilInspectionPage() {
               </div>
               <div className="mt-8">
                 <h3 className="text-lg font-semibold">Embedded communication and control</h3>
-                <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">The phone communicated with the Romeo V1 controller through the HC-08 Bluetooth module. The module used a UART serial connection. The controller translated incoming commands into base movement and servo actions, while the moisture sensor supplied an analog measurement for feedback.</p>
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">The phone communicated with the Romeo V1 controller through the HC-08 Bluetooth module. The module used a UART serial connection. The controller translated incoming commands into tracked-base movement and servo actions. The probe supplied an analog soil-moisture reading, which was classified and streamed back to the phone.</p>
               </div>
             </section>
 
