@@ -27,7 +27,7 @@ function RobotSimulator() {
   const [measureCount, setMeasureCount] = useState(0)
   const measure = () => {
     const condition = moisture < 30 ? 'DRY' : moisture < 65 ? 'MODERATE' : 'WET'
-    setMeasurement(\`\${moisture}% · \${condition}\`)
+    setMeasurement(`${moisture}% · ${condition}`)
     setMeasureCount((count) => count + 1)
   }
 
@@ -45,7 +45,7 @@ function RobotSimulator() {
             <div className="absolute bottom-0 left-8 flex gap-3">{[0,1,2,3,4,5].map((wheel) => <span key={wheel} className="h-7 w-5 rounded-full border-2 border-slate-400/60 bg-slate-900" />)}</div>
             <div className="absolute bottom-10 left-1/2 h-9 w-20 -translate-x-1/2 rounded-t-xl border border-emerald-100/40 bg-[#476d5b]" />
             <div className="absolute bottom-[4.5rem] left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-amber-200 shadow-[0_0_16px_#fde68a]" />
-            <div className="absolute bottom-[4.8rem] left-1/2 origin-left transition-transform duration-300" style={{ transform: \`rotate(\${-arm}deg)\` }}>
+            <div className="absolute bottom-[4.8rem] left-1/2 origin-left transition-transform duration-300" style={{ transform: `rotate(${-arm}deg)` }}>
               <div className="h-3 w-24 rounded-full border border-emerald-100/50 bg-emerald-300/80 shadow-[0_0_18px_#6ee7b755]" />
               <div className="absolute right-0 top-[-1.2rem] h-8 w-3 rounded-full border border-emerald-100/50 bg-emerald-200/80" />
               <div className="absolute right-[-.2rem] top-5 h-12 w-1 rounded-full bg-amber-200" />
@@ -104,7 +104,7 @@ export default function SoilInspectionPage() {
             <div className="flex justify-between border-t border-white/10 px-4 py-3 font-mono text-[9px] text-white/40"><span>PHYSICAL PROTOTYPE</span><span>01 / 02</span></div>
           </div>
         </header>
-        <nav className="sticky top-0 z-20 -mx-5 mb-14 flex gap-5 overflow-x-auto border-y border-white/10 bg-[#0b1112]/95 px-5 py-3 font-mono text-[9px] tracking-wider text-white/45 backdrop-blur md:-mx-8 md:px-8">{['OVERVIEW','SIMULATOR','ARCHITECTURE','BUILD LOG','LESSONS'].map((item, index) => <a key={item} href={\`#\${['overview','simulator','architecture','build-log','lessons'][index]}\`} className="shrink-0 transition-colors hover:text-emerald-200">{item}</a>)}</nav>
+        <nav className="sticky top-0 z-20 -mx-5 mb-14 flex gap-5 overflow-x-auto border-y border-white/10 bg-[#0b1112]/95 px-5 py-3 font-mono text-[9px] tracking-wider text-white/45 backdrop-blur md:-mx-8 md:px-8">{['OVERVIEW','SIMULATOR','ARCHITECTURE','BUILD LOG','LESSONS'].map((item, index) => <a key={item} href={`#${['overview','simulator','architecture','build-log','lessons'][index]}`} className="shrink-0 transition-colors hover:text-emerald-200">{item}</a>)}</nav>
 
         <section id="overview" className="scroll-mt-24">
           <SectionHeading number="01" eyebrow="PROJECT OVERVIEW" title="A small robot built to take measurements in the field." description="The project brought together a mobile platform, a remotely controlled arm and a soil-moisture sensor. The goal was to build and test a working physical concept, then identify what would need to improve in another iteration." />
