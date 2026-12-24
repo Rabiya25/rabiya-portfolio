@@ -4,9 +4,9 @@ import { RadiationWorkflowExplorer } from '@/components/radiation-workflow-explo
 
 const capabilities = [
   ['Spatial interface', 'Repositionable world-space panels designed for use in the AR environment.'],
-  ['Hand interaction', 'Hand tracking integrated into the Magic Leap 2 interaction experience.'],
+  ['Controller interaction', 'Controller-based ray interaction, touchpad scaling and spatial UI manipulation.'],
   ['Measurement exploration', 'Threshold-based filtering to help inspect the visualization.'],
-  ['3D data integration', 'CSV measurement data connected with GLB model assets.'],
+  ['Runtime data and model loading', 'CSV measurement datasets and GLB collimator models loaded independently on the device.'],
 ]
 
 const stack = ['Unity', 'C#', 'Magic Leap 2', 'OpenXR', 'XR Interaction Toolkit', 'CSV', 'GLB', 'Android plugins']
@@ -30,8 +30,8 @@ export default function RadiationLeakagePage() {
           <div className="grid grid-cols-2 gap-px border border-border bg-white/10">
             <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">PLATFORM</p><p className="mt-2 text-sm font-medium text-foreground">Magic Leap 2</p></div>
             <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">ENGINE</p><p className="mt-2 text-sm font-medium text-foreground">Unity / C#</p></div>
-            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">DATA PIPELINE</p><p className="mt-2 text-sm font-medium text-foreground">CSV → GLB assets</p></div>
-            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">XR INTERACTION</p><p className="mt-2 text-sm font-medium text-foreground">Hand tracking · Spatial UI</p></div>
+            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">RUNTIME INPUTS</p><p className="mt-2 text-sm font-medium text-foreground">CSV data · GLB model</p></div>
+            <div className="bg-card p-5"><p className="font-mono text-[10px] text-muted-foreground">XR INTERACTION</p><p className="mt-2 text-sm font-medium text-foreground">Controller · Spatial UI</p></div>
           </div>
         </header>
 
@@ -42,7 +42,7 @@ export default function RadiationLeakagePage() {
             <a className="block hover:text-accent" href="#workflow">Workflow explorer</a>
             <a className="block hover:text-accent" href="#interaction">Spatial interaction</a>
             <a className="block hover:text-accent" href="#engineering">Engineering work</a>
-            <a className="block hover:text-accent" href="#engineering">Engineering approach</a>
+            <a className="block hover:text-accent" href="#scope">Project scope</a>
           </div></aside>
 
           <div className="min-w-0 space-y-20">
@@ -51,7 +51,7 @@ export default function RadiationLeakagePage() {
               <div className="grid gap-8 xl:grid-cols-[1fr_.85fr]">
                 <div><h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Make engineering measurements explorable in spatial context.</h2>
                   <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">The thesis focused on an AR framework for visualizing radiation leakage measurements around a 3D collimator model. The application brought measurement data and 3D assets into one spatial workflow, with controls for inspecting the visualization.</p>
-                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The work combined Unity application development, data and asset integration, spatial interface design and hand tracking, guided by stakeholder requirements for the intended inspection workflow.</p>
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The work involved extending an existing Unity visualization prototype to Magic Leap 2, implementing on-device data and model loading, spatial mapping, and controller-based interaction.</p>
                 </div>
                 <div className="border border-border bg-card p-5">
                   <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Project capabilities</p>
@@ -70,9 +70,9 @@ export default function RadiationLeakagePage() {
               <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>03</span><span className="h-px w-8 bg-accent/50" /><span>Spatial interaction</span></p>
               <div className="grid gap-8 md:grid-cols-2">
                 <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">WORLD-SPACE UI</p><h3 className="mt-3 text-xl font-semibold">Controls placed in the spatial environment.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">The interface used repositionable panels so users could adjust where controls appeared in relation to the AR visualization.</p></div>
-                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">HAND TRACKING</p><h3 className="mt-3 text-xl font-semibold">Interaction beyond a conventional screen.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">Hand tracking was integrated into the Magic Leap 2 experience, supporting direct interaction with the spatial interface.</p></div>
+                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">CONTROLLER INPUT</p><h3 className="mt-3 text-xl font-semibold">Precise controls in the AR environment.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">Controller-based ray interaction supports UI selection, while touchpad input adjusts the visualization scale. A grab handle allows the world-space UI panel to be repositioned.</p></div>
                 <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">THRESHOLD FILTERING</p><h3 className="mt-3 text-xl font-semibold">Focus the visualization.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">Threshold-based filtering provided a way to narrow the displayed measurement information during inspection.</p></div>
-                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">MODULAR APPLICATION</p><h3 className="mt-3 text-xl font-semibold">Separate concerns, connect the workflow.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">The application was structured as modular Unity and C# components, with data, 3D assets and XR interaction brought together in the runtime experience.</p></div>
+                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">MODULAR APPLICATION</p><h3 className="mt-3 text-xl font-semibold">Separate concerns, connect the workflow.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">The implementation separates data ingestion, spatial mapping, mesh generation and interaction into modular components. CSV datasets and GLB collimator models are selected at runtime through an Android file-picker workflow.</p></div>
               </div>
             </section>
 
@@ -82,14 +82,14 @@ export default function RadiationLeakagePage() {
               <div className="mt-8 divide-y divide-border border-y border-border">
                 {[
                   ['Unity and C#', 'Developed a modular AR application and integrated the visualization workflow.'],
-                  ['Data and assets', 'Connected CSV measurement data with GLB assets for use in the 3D environment.'],
-                  ['XR runtime', 'Worked with OpenXR, XR Interaction Toolkit, Magic Leap SDK and Android plugins.'],
-                  ['Stakeholder requirements', 'Clarified the intended inspection workflow and translated operational needs into application behaviour and interaction requirements.']
+                  ['Runtime file handling', 'Implemented Android file-picker integration to load CSV datasets and GLB models on-device.'],
+                  ['XR interaction', 'Implemented controller-based ray interaction, touchpad scaling, visualization rotation and repositionable world-space UI using OpenXR and XR Interaction Toolkit.'],
+                  ['Spatial visualization', 'Mapped angular measurement coordinates onto a spherical visualization surrounding the digital collimator model, with vector- and color-based representations.']
                 ].map(([label, detail], index) => <div key={label} className="grid gap-3 py-5 md:grid-cols-[180px_1fr]"><p className="font-mono text-xs text-accent">{String(index + 1).padStart(2, '0')} / {label}</p><p className="text-sm leading-7 text-muted-foreground">{detail}</p></div>)}
               </div>
             </section>
 
-            <section id="requirements" className="scroll-mt-10">
+            <section id="scope" className="scroll-mt-10">
               <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>05</span><span className="h-px w-8 bg-accent/50" /><span>Project scope</span></p>
               <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">An AR workflow shaped around the inspection task.</h2>
               <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">I worked with the project stakeholders to understand the intended inspection workflow and clarify the application requirements. Those discussions informed how measurement data was associated with the 3D model, which controls were needed, and how the spatial interface should support the task.</p>
