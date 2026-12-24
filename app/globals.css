@@ -110,3 +110,31 @@
   [data-tilt], .interactive-chip, .nav-link::after, .hero-portrait, .interactive-button { transition: none !important; transform: none !important; }
   [data-tilt]:hover { transform: none !important; }
 }
+
+
+/* Scroll choreography, reading progress and pointer aura */
+:root { --reading-progress: 0; --cursor-x: 50vw; --cursor-y: 30vh; }
+.reading-progress {
+  position: fixed; inset: 0 auto auto 0; z-index: 80; height: 2px; width: 100%;
+  transform: scaleX(var(--reading-progress)); transform-origin: left center;
+  background: linear-gradient(90deg, #8ce4b0, #78d7e8);
+  box-shadow: 0 0 12px #8ce4b055; pointer-events: none;
+}
+.pointer-aura {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .42;
+  background: radial-gradient(460px circle at var(--cursor-x) var(--cursor-y), #8ce4b00b, transparent 70%);
+}
+.scroll-reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+[data-magnetic] { will-change: transform; transition: transform .18s ease-out; }
+@media (hover: none), (pointer: coarse) {
+  .pointer-aura { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal, .scroll-reveal.is-visible { opacity: 1; transform: none; transition: none; }
+  [data-magnetic] { transition: none; }
+  .reading-progress { box-shadow: none; }
+}
