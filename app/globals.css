@@ -78,7 +78,43 @@
 .interactive-chip:hover { transform:translateY(-2px); border-color:#aab8e5; background:#244ed808; color:var(--accent); }
 [data-magnetic] { transition: transform .18s ease-out; }
 .reading-progress { position:fixed; inset:0 auto auto 0; z-index:80; height:2px; width:100%; transform:scaleX(var(--reading-progress,0)); transform-origin:left; background:var(--accent); pointer-events:none; }
-.pointer-aura { display:none; }
+.pointer-aura {
+  position:fixed;
+  z-index:69;
+  top:0;
+  left:0;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  transform:translate3d(var(--cursor-x, -500px), var(--cursor-y, -500px), 0) translate(-50%, -50%);
+  background:radial-gradient(circle, #244ed81c 0%, #244ed80d 34%, transparent 70%);
+  transition:opacity .2s ease;
+  will-change:transform;
+}
+.pointer-trail {
+  position:fixed;
+  z-index:68;
+  top:0;
+  left:0;
+  width:112px;
+  height:112px;
+  border:1px solid #244ed82b;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  transform:translate3d(var(--cursor-x, -500px), var(--cursor-y, -500px), 0) translate(-50%, -50%);
+  background:radial-gradient(circle, #244ed812 0%, transparent 68%);
+  transition:transform .12s ease-out, opacity .2s ease;
+  will-change:transform;
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .pointer-aura, .pointer-trail { opacity:1; }
+}
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+  .pointer-aura, .pointer-trail { display:none; }
+}
 .scroll-reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
 .scroll-reveal.is-visible { opacity:1; transform:translateY(0); }
 @media (prefers-reduced-motion: reduce) {
