@@ -92,7 +92,7 @@ export function InteractiveTerminal() {
           <h2 className="text-4xl font-bold tracking-tight text-balance md:text-5xl">Explore from the terminal.</h2>
           <p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">A keyboard-friendly shortcut to the projects, education, tools and experience behind this portfolio.</p>
         </div>
-        <div className="terminal-window mt-10 overflow-hidden rounded-2xl">
+        <div data-tilt className="interactive-glow terminal-window mt-10 overflow-hidden rounded-2xl">
           <div className="terminal-topbar flex items-center justify-between px-4 py-3">
             <div className="flex items-center gap-2"><span className="terminal-dot" /><span className="terminal-dot" /><span className="terminal-dot" /><span className="ml-2 font-mono text-[10px]">rabiya@portfolio: ~</span></div>
             <Terminal className="h-4 w-4 text-accent/70" />
