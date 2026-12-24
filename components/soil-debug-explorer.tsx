@@ -23,7 +23,7 @@ export function SoilDebugExplorer() {
         </div>
         <div className="p-6 sm:p-8">
           <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest text-accent"><Bug className="h-3.5 w-3.5" /> ISSUE {issue.id} / {issue.area}</div>
-          <h3 className="mt-4 text-2xl font-semibold text-white">{issue.title}</h3>
+          <h3 className="mt-4 text-2xl font-semibold text-foreground">{issue.title}</h3>
           <div className="mt-7 grid gap-6">
             <div><p className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-rose-300"><Bug className="h-3.5 w-3.5" /> WHAT HAPPENED</p><p className="mt-2 text-sm leading-7 text-muted-foreground">{issue.problem}</p></div>
             <div><p className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-accent"><Wrench className="h-3.5 w-3.5" /> RESPONSE</p><p className="mt-2 text-sm leading-7 text-foreground/75">{issue.fix}</p></div>
