@@ -3,55 +3,14 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowUpRight, Cpu, Droplets, ExternalLink, Sprout } from 'lucide-react'
+import { ArrowUpRight, Cpu, ExternalLink } from 'lucide-react'
 
 const PROJECTS = [
   { title: 'Radiation Leakage Visualization', meta: 'INDUSTRIAL XR · MASTER’S THESIS', category: 'XR', description: 'A Unity-based AR visualization system for collimator leakage measurements, connecting structured measurement data with an interactive 3D environment.', tags: ['Unity', 'C#', 'JSON', 'Magic Leap 2'], href: '#contact', featured: true },
   { title: 'VR Safety Training', meta: 'XR · IMMERSIVE LEARNING', category: 'XR', description: 'Converted an AR safety-training concept into a VR application using Unity and Oculus Quest 2, extending the experience across multiple training spaces.', tags: ['Unity', 'VR', 'C#', 'Oculus Quest 2'], image: '/projects/Hazard.png', href: '/projects/vr-safety' },
-  { title: 'Kumo Library', meta: 'CLOUD · INFRASTRUCTURE', category: 'Software', description: 'A cloud and infrastructure project involving AWS, Terraform and Docker.', tags: ['AWS', 'Terraform', 'Docker'], href: 'https://github.com/Rabiya25' },
 ]
 const FILTERS = ['All', 'XR', 'Software']
 
-function SoilPreview() {
-  const [moisture, setMoisture] = useState(42)
-  const status = moisture < 30 ? 'Dry soil' : moisture < 65 ? 'Moderate moisture' : 'Wet soil'
-  const statusColor = moisture < 30 ? 'text-amber-300' : moisture < 65 ? 'text-emerald-300' : 'text-sky-300'
-
-  return (
-    <div className="rounded-2xl border border-[#355347] bg-[#0b1715] p-5 shadow-[0_20px_70px_#0005]">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 font-mono text-[10px] tracking-[.18em] text-emerald-200/70">
-          <span className="h-2 w-2 rounded-full bg-emerald-300 shadow-[0_0_12px_#86efac]" />
-          SENSOR PLAYGROUND
-        </div>
-        <span className="rounded-full border border-emerald-300/20 px-2.5 py-1 font-mono text-[9px] text-emerald-100/60">DEMO MODE</span>
-      </div>
-      <div className="mt-7 flex items-end justify-between">
-        <div>
-          <p className="font-mono text-xs text-white/45">Soil moisture</p>
-          <p className="mt-1 text-5xl font-semibold tracking-tight text-white tabular-nums">{moisture}<span className="ml-1 text-2xl text-emerald-200">%</span></p>
-        </div>
-        <div className="grid h-16 w-16 place-items-center rounded-2xl border border-emerald-300/20 bg-emerald-300/10 text-emerald-200">
-          <Droplets className="h-8 w-8" />
-        </div>
-      </div>
-      <div className="mt-6">
-        <div className="mb-2 flex justify-between font-mono text-[10px] text-white/45"><span>DRY</span><span>MOIST</span><span>WET</span></div>
-        <input aria-label="Adjust illustrative soil moisture value" type="range" min="0" max="100" value={moisture} onChange={(event) => setMoisture(Number(event.target.value))} className="w-full cursor-pointer accent-emerald-300" />
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <span className={`font-mono text-xs ${statusColor}`}>{status}</span>
-          <span className="font-mono text-[10px] text-white/35">0–100% illustrative scale</span>
-        </div>
-      </div>
-      <div className="mt-6 grid grid-cols-3 gap-2 border-t border-white/10 pt-4">
-        <div><p className="font-mono text-[9px] text-white/35">CONTROL</p><p className="mt-1 text-xs text-white/80">Bluetooth</p></div>
-        <div><p className="font-mono text-[9px] text-white/35">ACTUATION</p><p className="mt-1 text-xs text-white/80">3 servos</p></div>
-        <div><p className="font-mono text-[9px] text-white/35">SENSING</p><p className="mt-1 text-xs text-white/80">Moisture</p></div>
-      </div>
-      <p className="mt-4 text-[10px] leading-relaxed text-white/35">Interactive concept preview only — this slider is illustrative and is not connected to the physical robot.</p>
-    </div>
-  )
-}
 
 export function WorkSection() {
   const [filter, setFilter] = useState('All')
@@ -65,11 +24,11 @@ export function WorkSection() {
             <p className="section-kicker font-mono text-xs">01 / SELECTED.WORK</p>
             <h2 className="mt-3 max-w-2xl text-4xl font-bold tracking-tight text-balance md:text-5xl">Built, tested, and brought to life.</h2>
           </div>
-          <p className="max-w-sm text-pretty text-muted-foreground md:text-right">A hands-on collection across immersive systems, robotics, data and software engineering.</p>
+          <p className="max-w-sm text-pretty text-muted-foreground md:text-right">Selected engineering work across XR, robotics and software development.</p>
         </div>
 
         <div className="mt-12 overflow-hidden rounded-3xl border border-[#355347] bg-[linear-gradient(125deg,#14251f_0%,#0d1718_52%,#111820_100%)]">
-          <div className="grid lg:grid-cols-[1.05fr_.95fr]">
+          <div className="grid lg:grid-cols-[1fr_.8fr]">
             <div className="relative min-h-[280px] overflow-hidden lg:min-h-[490px]">
               <Image src="/projects/soil-robot-showcase.png" alt="Soil moisture inspection robot prototype" fill priority className="object-cover transition-transform duration-700 hover:scale-[1.025]" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08110f]/80 via-transparent to-transparent" />
@@ -81,7 +40,7 @@ export function WorkSection() {
                 <h3 className="mt-2 text-3xl font-semibold tracking-tight text-white md:text-4xl">Soil Moisture<br className="hidden sm:block" /> Inspection Robot</h3>
               </div>
             </div>
-            <div className="grid gap-6 p-5 sm:p-7 lg:p-8 xl:grid-cols-[1fr_.95fr] xl:items-center">
+            <div className="flex flex-col justify-center p-7 sm:p-9 lg:p-12">
               <div className="flex flex-col justify-center">
                 <p className="font-mono text-xs tracking-[.16em] text-emerald-200/75">01 / ROBOTICS & EMBEDDED SYSTEMS</p>
                 <p className="mt-4 text-sm leading-7 text-white/65">A mobile prototype designed to measure soil moisture and transmit sensor data, combining Bluetooth remote control, embedded sensing and a servo-driven inspection arm.</p>
@@ -91,11 +50,19 @@ export function WorkSection() {
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 font-mono text-xs text-white/55"><Cpu className="h-3.5 w-3.5" /> Physical prototype</span>
                 </div>
               </div>
-              <SoilPreview />
+              <div className="mt-8 border-y border-white/10 py-5">
+                <p className="font-mono text-[10px] uppercase tracking-[.16em] text-slate-400">System configuration</p>
+                <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                  <div><dt className="text-xs text-white/40">Controller</dt><dd className="mt-1 text-white/85">Romeo V1</dd></div>
+                  <div><dt className="text-xs text-white/40">Communication</dt><dd className="mt-1 text-white/85">HC-08 Bluetooth</dd></div>
+                  <div><dt className="text-xs text-white/40">Actuation</dt><dd className="mt-1 text-white/85">Servo-driven arm</dd></div>
+                  <div><dt className="text-xs text-white/40">Sensing</dt><dd className="mt-1 text-white/85">Soil moisture</dd></div>
+                </dl>
+              </div>
             </div>
           </div>
           <div className="grid grid-cols-2 border-t border-white/10 sm:grid-cols-4">
-            {[['01', 'Mobile robot'], ['02', 'Bluetooth control'], ['03', 'Sensor feedback'], ['04', 'Servo-driven arm']].map(([number, label]) => <div key={number} className="border-r border-white/10 px-4 py-4 last:border-r-0 sm:px-6"><p className="font-mono text-[10px] text-emerald-200/65">{number}</p><p className="mt-1 text-xs text-white/65">{label}</p></div>)}
+            {[['01', 'Tracked platform'], ['02', 'Bluetooth command input'], ['03', 'Embedded sensing'], ['04', 'Servo actuation']].map(([number, label]) => <div key={number} className="border-r border-white/10 px-4 py-4 last:border-r-0 sm:px-6"><p className="font-mono text-[10px] text-emerald-200/65">{number}</p><p className="mt-1 text-xs text-white/65">{label}</p></div>)}
           </div>
         </div>
 
