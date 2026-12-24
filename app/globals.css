@@ -7,7 +7,6 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -27,35 +26,45 @@
 
 :root {
   color-scheme: dark;
-  /* anaglyph 3D: deep spatial violet-black base, holographic cyan + magenta accents */
-  --background: oklch(0.15 0.035 285);
-  --foreground: oklch(0.97 0.01 300);
-  --card: oklch(0.2 0.04 285);
-  --card-foreground: oklch(0.97 0.01 300);
-  --muted: oklch(0.28 0.045 285);
-  --muted-foreground: oklch(0.7 0.04 290);
-  --accent: oklch(0.83 0.15 195);
-  --accent-foreground: oklch(0.17 0.045 285);
-  --accent-2: oklch(0.72 0.22 340);
-  --border: oklch(0.8 0.12 300 / 16%);
-  --ring: oklch(0.83 0.15 195);
-  --radius: 0.75rem;
+  --background: #090e13;
+  --foreground: #e8f0f5;
+  --card: #101820;
+  --card-foreground: #e8f0f5;
+  --muted: #18232c;
+  --muted-foreground: #91a2af;
+  --accent: #8ce4b0;
+  --accent-foreground: #07120c;
+  --accent-2: #78d7e8;
+  --border: #263641;
+  --ring: #8ce4b0;
+  --radius: .7rem;
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  /* anaglyph spatial grid: dual cyan + magenta glow evoking stereoscopic depth */
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { @apply bg-background text-foreground; }
+  ::selection { background: #8ce4b055; color: #fff; }
+  a, button { -webkit-tap-highlight-color: transparent; }
   .bg-grid {
     background-image:
-      radial-gradient(ellipse 70% 55% at 15% -10%, oklch(0.83 0.15 195 / 14%), transparent 60%),
-      radial-gradient(ellipse 70% 55% at 85% -10%, oklch(0.72 0.22 340 / 12%), transparent 60%),
-      linear-gradient(to right, oklch(0.8 0.1 300 / 6%) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(0.8 0.1 300 / 6%) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+      radial-gradient(ellipse 75% 55% at 75% -5%, #173c3b66, transparent 65%),
+      linear-gradient(to right, #8ce4b00a 1px, transparent 1px),
+      linear-gradient(to bottom, #8ce4b00a 1px, transparent 1px);
+    background-size: 100% 100%, 56px 56px, 56px 56px;
   }
 }
+
+@keyframes terminal-caret { 50% { opacity: 0; } }
+@keyframes soft-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.terminal-caret { display:inline-block; width:7px; height:15px; background:var(--accent); vertical-align:middle; animation:terminal-caret 1s steps(2) infinite; }
+.terminal-window { background:#0b1218; border:1px solid #2b3c47; box-shadow:0 24px 80px #0005; }
+.terminal-topbar { border-bottom:1px solid #263641; color:#91a2af; }
+.terminal-dot { width:8px; height:8px; border-radius:50%; background:#40525d; }
+.terminal-prompt { color:#8ce4b0; }
+.terminal-output { color:#aab9c3; }
+.project-card { transition:transform .22s ease,border-color .22s ease,background .22s ease; }
+.project-card:hover { transform:translateY(-4px); border-color:#547d69; background:#111e23; }
+.section-kicker { color:#8ce4b0; letter-spacing:.16em; }
+.timeline-card { position:relative; }
+.timeline-card:before { content:""; position:absolute; left:-1.55rem; top:1.75rem; width:9px; height:9px; border-radius:50%; background:#8ce4b0; box-shadow:0 0 0 4px #13251d; }
