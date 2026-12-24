@@ -41,7 +41,7 @@ export function ExperienceSection() {
         <h2 className="mt-3 text-4xl font-bold tracking-tight text-balance md:text-5xl">Experience across software and technology.</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">From platform operations and data mining to industrial software, spatial interaction design and augmented reality.</p>
         <div className="ml-3 mt-12 space-y-8 border-l border-accent/40 pl-7 md:ml-5 md:pl-9">
-          {EXPERIENCE.map(job => <article key={job.company + job.period} className="timeline-card rounded-xl border border-border bg-card/60 p-6 transition-colors hover:border-accent/40 md:p-8">
+          {EXPERIENCE.map(job => <article key={job.company + job.period} data-tilt className="interactive-glow timeline-card rounded-xl border border-border bg-card/60 p-6 transition-colors hover:border-accent/40 md:p-8">
             <p className="font-mono text-xs tracking-widest text-accent">{job.period}</p>
             <h3 className="mt-3 text-xl font-semibold text-foreground">{job.role}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{job.company}</p>
