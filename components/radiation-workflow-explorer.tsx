@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Check, Hand, Layers3, Scan, SlidersHorizontal } from 'lucide-react'
+import { ArrowRight, Check, ClipboardList, Layers3, Scan, SlidersHorizontal } from 'lucide-react'
 
 const stages = [
   {
@@ -44,7 +44,7 @@ const stages = [
     id: '05',
     title: 'Stakeholder requirements',
     label: 'REQUIREMENTS',
-    icon: Hand,
+    icon: ClipboardList,
     detail: 'The intended inspection workflow and stakeholder requirements informed the application behaviour, data presentation and spatial interaction controls.',
     output: 'Clarified workflow and application requirements',
     responsibility: 'Requirements clarification and implementation alignment',
