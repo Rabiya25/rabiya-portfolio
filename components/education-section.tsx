@@ -25,7 +25,7 @@ export function EducationSection() {
         <h2 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl">Academic foundation.</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {EDUCATION.map(item => (
-            <article key={item.degree} className="rounded-2xl border border-border bg-card/60 p-6 md:p-8">
+            <article key={item.degree} data-tilt className="interactive-glow rounded-2xl border border-border bg-card/60 p-6 md:p-8">
               <p className="font-mono text-[10px] tracking-[.16em] text-accent">{item.period}</p>
               <h3 className="mt-3 text-2xl font-semibold tracking-tight">{item.degree}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{item.institution}</p>
