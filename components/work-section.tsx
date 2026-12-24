@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowUpRight, Cpu, Droplets, ExternalLink, Github, Sprout } from 'lucide-react'
+import { ArrowUpRight, Cpu, Droplets, ExternalLink, Sprout } from 'lucide-react'
 
 const PROJECTS = [
   { title: 'Radiation Leakage Visualization', meta: 'INDUSTRIAL XR · MASTER’S THESIS', category: 'XR', description: 'A Unity-based AR visualization system for collimator leakage measurements, connecting structured measurement data with an interactive 3D environment.', tags: ['Unity', 'C#', 'JSON', 'Magic Leap 2'], image: '/projects/Hazard.png', href: '#contact', featured: true },
@@ -108,7 +108,7 @@ export function WorkSection() {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {visible.map((project, index) => (
             <Link key={project.title} href={project.href} target={project.href.startsWith('http') ? '_blank' : undefined} rel={project.href.startsWith('http') ? 'noopener noreferrer' : undefined} className="project-card group flex min-h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/60">
-              {project.image ? <div className="relative aspect-[16/8] w-full overflow-hidden border-b border-border"><Image src={project.image} alt={project.title} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div> : <div className="flex aspect-[16/8] items-center justify-center border-b border-border bg-[#0c151b]"><Github className="h-10 w-10 text-accent/70" /></div>}
+              {project.image ? <div className="relative aspect-[16/8] w-full overflow-hidden border-b border-border"><Image src={project.image} alt={project.title} fill className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div> : <div className="flex aspect-[16/8] items-center justify-center border-b border-border bg-[#0c151b]"><Cpu className="h-10 w-10 text-accent/70" /></div>}
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-start justify-between gap-4"><div><p className="font-mono text-[10px] tracking-[.16em] text-accent">{project.meta}</p><h4 className="mt-2 text-xl font-semibold">{project.title}</h4></div><ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-accent" /></div>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
