@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowUpRight, Cpu, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, Cpu, ExternalLink, Sprout } from 'lucide-react'
 
 const PROJECTS = [
   { title: 'Radiation Leakage Visualization', meta: 'INDUSTRIAL XR · MASTER’S THESIS', category: 'XR', description: 'A Unity-based AR visualization system for collimator leakage measurements, connecting structured measurement data with an interactive 3D environment.', tags: ['Unity', 'C#', 'JSON', 'Magic Leap 2'], href: '#contact', featured: true },
