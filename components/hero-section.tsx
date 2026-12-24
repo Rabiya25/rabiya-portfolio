@@ -14,7 +14,7 @@ export function HeroSection() {
         <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-[10px] uppercase tracking-[.18em] text-muted-foreground">
           <span>Portfolio / 2026</span><span className="hidden sm:block">Software engineering · XR · Interactive systems</span><span>Germany</span>
         </div>
-        <div className="grid items-center gap-12 pt-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16 lg:pt-16">
+        <div className="grid items-center gap-12 pt-12 lg:grid-cols-[1.35fr_.65fr] lg:gap-12 lg:pt-16">
           <div className="animate-[soft-rise_.7s_ease-out_both]">
             <p className="font-mono text-xs uppercase tracking-[.2em] text-accent">Hello, I’m Rabiya Basri</p>
             <h1 className="mt-6 max-w-4xl text-[clamp(4rem,9vw,8.5rem)] font-semibold leading-[.88] tracking-[-.075em]">Engineering<br/><span className="text-accent">the tangible.</span></h1>
@@ -29,10 +29,10 @@ export function HeroSection() {
             </div>
             <p className="mt-7 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"><MapPin className="h-3.5 w-3.5 text-accent"/> Germany <span className="text-border">/</span> Open to software & XR opportunities</p>
           </div>
-          <div className="relative mx-auto w-full max-w-[500px] animate-[soft-rise_.9s_ease-out_both] lg:ml-auto">
+          <div className="relative mx-auto w-full max-w-[340px] animate-[soft-rise_.9s_ease-out_both] lg:ml-auto">
             <div className="absolute -right-4 -top-4 z-10 hidden border border-border bg-background px-4 py-3 font-mono text-[9px] uppercase tracking-widest text-muted-foreground sm:block">Profile / 001</div>
             <div className="relative aspect-[4/5] overflow-hidden bg-[#d9dce0]">
-              <Image src="/images/rabiya.jpg" alt="Portrait of Rabiya Basri" fill priority sizes="(max-width: 1024px) 90vw, 480px" className="object-cover object-center"/>
+              <Image src="/images/rabiya.jpg" alt="Portrait of Rabiya Basri" fill priority sizes="(max-width: 1024px) 90vw, 340px" className="object-cover object-center"/>
               <div className="absolute inset-0 bg-gradient-to-t from-[#101923]/55 via-transparent to-transparent"/>
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white"><div><p className="font-mono text-[9px] uppercase tracking-[.18em] text-white/70">Software engineer / XR developer</p><p className="mt-1 text-2xl font-semibold tracking-tight">Rabiya Basri</p></div><span className="border border-white/40 px-2 py-1 font-mono text-[9px]">M.Sc. ’26</span></div>
             </div>
