@@ -61,7 +61,10 @@
 @keyframes soft-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes reveal-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .project-card { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
-.project-card:hover { transform: translateY(-5px); border-color: #9aa9d8; box-shadow: 0 22px 50px #17212b12; }
+.project-card:hover { transform: translateY(-3px); border-color: #9aa9d8; box-shadow: 0 16px 38px #17212b10; }
+.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.project-card img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+.project-card:hover img, .project-card:focus-visible img { transform: scale(1.035); }
 .timeline-card { position: relative; }
 .timeline-card:before { content:""; position:absolute; left:-1.6rem; top:1.9rem; width:9px; height:9px; border-radius:50%; background:#244ed8; box-shadow:0 0 0 5px #f5f4ef, 0 0 0 6px #cbd2e7; }
 .nav-link { position: relative; transition: color .2s ease; }
@@ -76,6 +79,7 @@
 .interactive-glow:hover::after { opacity:1; }
 .interactive-chip { transition: transform .2s ease, color .2s ease, border-color .2s ease, background .2s ease; }
 .interactive-chip:hover { transform:translateY(-2px); border-color:#aab8e5; background:#244ed808; color:var(--accent); }
+.interactive-chip:focus-visible, .interactive-button:focus-visible, .nav-link:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
 [data-magnetic] { transition: transform .18s ease-out; }
 .reading-progress { position:fixed; inset:0 auto auto 0; z-index:80; height:2px; width:100%; transform:scaleX(var(--reading-progress,0)); transform-origin:left; background:var(--accent); pointer-events:none; }
 .pointer-aura,
@@ -115,4 +119,5 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
   .scroll-reveal, .scroll-reveal.is-visible { opacity:1; transform:none; }
+  .project-card, .project-card:hover { transform:none; box-shadow:none; }
 }
