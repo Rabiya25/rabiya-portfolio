@@ -1,4 +1,10 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: "Radiation Leakage Visualization | Rabiya Basri",
+  description: "Unity/C# augmented-reality thesis project for Magic Leap 2, covering measurement-data processing, GLB asset loading, spherical visualization and controller-based interaction.",
+}
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { RadiationWorkflowExplorer } from '@/components/radiation-workflow-explorer'
 
