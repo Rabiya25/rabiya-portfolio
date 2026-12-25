@@ -1,4 +1,10 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: "VR Safety Training | Rabiya Basri",
+  description: "Unity/C# VR project for Oculus Quest 2, featuring six training environments, reusable hazard interactions and portal-based navigation.",
+}
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { VREnvironmentExplorer } from '@/components/vr-environment-explorer'
 
