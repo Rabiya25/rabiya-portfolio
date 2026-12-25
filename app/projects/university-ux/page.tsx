@@ -1,4 +1,10 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: "University Website Mobile UX Redesign | Rabiya Basri",
+  description: "Figma course project exploring mobile information architecture, screen layouts and navigation for a university website.",
+}
 import { ArrowUpRight, Smartphone, PanelsTopLeft, Compass } from 'lucide-react'
 
 const focus = [
