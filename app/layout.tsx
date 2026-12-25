@@ -8,8 +8,8 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
- title: 'Rabiya Basri — Software Engineer & XR Developer',
- description: 'Portfolio of Rabiya Basri, Software Engineer and XR Developer. Selected work in C#/.NET, Unity, spatial computing, interactive systems and 3D visualization.',
+ title: 'Rabiya Basri — Software Engineer | C#/.NET, Data & Unity',
+ description: 'Software engineering portfolio of Rabiya Basri, featuring C#/.NET application development, engineering-data workflows, Unity-based 3D visualization and XR projects.',
 }
 
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#f5f4ef' }
