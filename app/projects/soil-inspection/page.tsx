@@ -1,4 +1,10 @@
 import Image from 'next/image'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: "Soil Moisture Inspection Robot | Rabiya Basri",
+  description: "Embedded C++ group project integrating Bluetooth UART control, a tracked mobile platform, servo actuation and soil-moisture sensing.",
+}
 import Link from 'next/link'
 import { SoilDebugExplorer } from '@/components/soil-debug-explorer'
 
