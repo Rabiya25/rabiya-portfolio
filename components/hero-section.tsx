@@ -14,9 +14,9 @@ export function HeroSection() {
         <div className="grid items-center gap-12 pt-8 lg:grid-cols-[1.35fr_.65fr] lg:gap-12 lg:pt-12">
           <div className="animate-[soft-rise_.7s_ease-out_both]">
             <p className="font-mono text-xs uppercase tracking-[.2em] text-accent">Hello, I’m Rabiya Basri</p>
-            <h1 className="mt-6 max-w-4xl text-[clamp(4rem,9vw,8.5rem)] font-semibold leading-[.88] tracking-[-.075em]">Software<br/><span className="text-accent">for real systems.</span></h1>
-            <p className="mt-8 max-w-2xl text-xl leading-relaxed tracking-tight text-foreground/90 md:text-2xl">I develop software for technical applications, data workflows and interactive 3D systems.</p>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">Software Engineer with an M.Sc. in Software Engineering and 2+ years of development experience at Siemens Healthineers. My work spans C#/.NET applications, data processing, software integration and Unity-based industrial visualization, with a focus on modular code, performance and testing.</p>
+            <h1 className="mt-6 max-w-4xl text-[clamp(4rem,9vw,8.5rem)] font-semibold leading-[.88] tracking-[-.075em]">Software<br/><span className="text-accent">for engineering.</span></h1>
+            <p className="mt-8 max-w-2xl text-xl leading-relaxed tracking-tight text-foreground/90 md:text-2xl">I build C#/.NET applications, data-processing tools and Unity-based 3D software for engineering workflows.</p>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">Software Engineer with an M.Sc. in Software Engineering and more than two years of experience across roles at Siemens Healthineers. I have worked on C#/.NET automation, engineering-data workflows and Unity-based visualization, from runtime asset integration to interactive AR applications.</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a data-magnetic href="#work" className="interactive-button inline-flex items-center gap-3 bg-accent px-5 py-3.5 text-xs font-semibold text-white">View selected projects <ArrowUpRight className="h-4 w-4"/></a>
               <a href="mailto:rabiyabasri2025@gmail.com" className="inline-flex items-center gap-2 border border-border bg-card px-5 py-3.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"><Mail className="h-4 w-4"/> Contact</a>
