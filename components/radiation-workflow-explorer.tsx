@@ -19,7 +19,7 @@ const stages = [
     label: '3D ASSETS',
     icon: Scan,
     detail: 'The collimator geometry is loaded separately from a GLB file selected on the device. It provides the digital spatial reference for the measurement visualization; the CSV and GLB remain separate runtime inputs.',
-    output: 'GLB model assets linked to measurement data',
+    output: 'GLB model assets used alongside measurement records',
     responsibility: 'Runtime asset and data integration',
   },
   {
