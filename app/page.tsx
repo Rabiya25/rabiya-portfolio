@@ -8,8 +8,7 @@ import { ExperienceSection } from '@/components/experience-section'
 import { SkillsSection } from '@/components/skills-section'
 import { EducationSection } from '@/components/education-section'
 import { ContactSection } from '@/components/contact-section'
-import { SiteFooter } from '@/components/site-footer'
 
 export default function Page() {
- return <div className="min-h-screen isolate"><SpatialRoom/><SiteNav/><main><HeroSection/><Playground/><WorkSection/><AboutSection/><ExperienceSection/><SkillsSection/><EducationSection/><ContactSection/></main><SiteFooter/></div>
+ return <div className="min-h-screen isolate"><SpatialRoom/><SiteNav/><main><HeroSection/><Playground/><WorkSection/><AboutSection/><ExperienceSection/><SkillsSection/><EducationSection/><ContactSection/></main></div>
 }
