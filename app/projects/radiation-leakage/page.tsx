@@ -1,8 +1,9 @@
+import { InspectionScene } from '@/components/inspection-scene'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: "Radiation Leakage Visualization | Rabiya Basri",
+  title: "AR Radiation Leakage 3D Visualization | Rabiya Basri",
   description: "Unity/C# augmented-reality thesis project for Magic Leap 2, covering measurement-data processing, GLB asset loading, spherical visualization and controller-based interaction.",
 }
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
@@ -29,7 +30,7 @@ export default function RadiationLeakagePage() {
         <header className="grid gap-10 border-b border-border py-14 md:py-20 lg:grid-cols-[1.05fr_.95fr] lg:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[.18em] text-accent">Industrial XR · Master's thesis · Siemens Healthineers</p>
-            <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-.04em] md:text-6xl">Radiation leakage<br /><span className="text-muted-foreground">visualization framework</span></h1>
+            <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">AR Radiation Leakage 3D Visualization</h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-foreground/75 md:text-lg">A modular Unity and C# augmented-reality application connecting structured measurement data with a 3D collimator model for spatial inspection on Magic Leap 2.</p>
             <div className="mt-8 flex flex-wrap gap-2">{stack.map(item => <span key={item} className="rounded-full border border-border bg-muted/40 px-3 py-1.5 font-mono text-[10px] text-foreground/75">{item}</span>)}</div>
           </div>
@@ -45,7 +46,8 @@ export default function RadiationLeakagePage() {
           <aside className="hidden lg:block"><div className="sticky top-8 space-y-4 border-l border-border pl-4 text-xs text-muted-foreground">
             <p className="mb-5 font-mono uppercase tracking-widest text-muted-foreground">On this page</p>
             <a className="block hover:text-accent" href="#overview">Overview</a>
-            <a className="block hover:text-accent" href="#workflow">Workflow explorer</a>
+            <a href="#demo" className="block py-1 text-sm text-muted-foreground hover:text-accent">Demo</a>
+            <a className="block py-1 text-sm text-muted-foreground hover:text-accent" href="#workflow">Workflow explorer</a>
             <a className="block hover:text-accent" href="#interaction">Spatial interaction</a>
             <a className="block hover:text-accent" href="#engineering">Engineering work</a>
             <a className="block hover:text-accent" href="#scope">Project scope</a>
@@ -64,6 +66,12 @@ export default function RadiationLeakagePage() {
                   <div className="mt-4 space-y-4">{capabilities.map(([title, detail]) => <div key={title} className="flex gap-3 border-b border-white/[.07] pb-4 last:border-0 last:pb-0"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><div><h3 className="text-sm font-medium text-foreground">{title}</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p></div></div>)}</div>
                 </div>
               </div>
+            </section>
+
+            <section id="demo" className="scroll-mt-10 py-12">
+              <h2 className="text-3xl font-semibold">Interactive demo</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">This is a confidential project, so I cannot demonstrate the real application here. This browser demo illustrates the idea with made-up data: rotate the view, filter by threshold, change the scale and switch on vectors.</p>
+              <div className="mx-auto mt-6 max-w-xl"><InspectionScene /></div>
             </section>
 
             <section id="workflow" className="scroll-mt-10">

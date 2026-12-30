@@ -15,6 +15,8 @@ export function InspectionScene() {
   const canvas = useRef<HTMLCanvasElement>(null)
   const view = useRef({ yaw: 0.5, pitch: 0.35, drag: false, x: 0, y: 0 })
   const [threshold, setThreshold] = useState(10)
+  const [scale, setScale] = useState(100)
+  const [vectors, setVectors] = useState(false)
 
   useEffect(() => {
     const el = canvas.current, ctx = el?.getContext('2d')
@@ -46,16 +48,22 @@ export function InspectionScene() {
       }
       for (const point of POINTS) {
         if (point.v * 100 < threshold) continue
-        const p = project(point.x, point.y, point.z)
+        const k = scale / 100
+        const p = project(point.x * k, point.y * k, point.z * k)
         ctx.globalAlpha = 0.35 + 0.3 * (p.d + 1)
         ctx.fillStyle = `hsl(${220 - point.v * 200} 85% 62%)`
+        if (vectors) {
+          const q = project(point.x * k * (1 - point.v * 0.35), point.y * k * (1 - point.v * 0.35), point.z * k * (1 - point.v * 0.35))
+          ctx.strokeStyle = ctx.fillStyle
+          ctx.beginPath(); ctx.moveTo(q.sx, q.sy); ctx.lineTo(p.sx, p.sy); ctx.stroke()
+        }
         ctx.beginPath(); ctx.arc(p.sx, p.sy, (1.2 + point.v * 2.4) * p.s, 0, Math.PI * 2); ctx.fill()
       }
       frame = requestAnimationFrame(draw)
     }
     draw()
     return () => cancelAnimationFrame(frame)
-  }, [threshold])
+  }, [threshold, scale, vectors])
 
   const turn = (dx: number, dy: number) => {
     view.current.yaw += dx
@@ -74,6 +82,10 @@ export function InspectionScene() {
       <label className="flex items-center gap-4 text-sm">Threshold
         <input type="range" min="0" max="80" value={threshold} onChange={e => setThreshold(Number(e.target.value))} className="flex-1 accent-[var(--accent)]" />
       </label>
+      <label className="mt-2 flex items-center gap-4 text-sm">Scale
+        <input type="range" min="60" max="130" value={scale} onChange={e => setScale(Number(e.target.value))} className="flex-1 accent-[var(--accent)]" />
+      </label>
+      <button type="button" aria-pressed={vectors} onClick={() => setVectors(v => !v)} className="mt-3 border border-border bg-card px-4 py-2 text-sm hover:border-accent">{vectors ? 'Hide vectors' : 'Show vectors'}</button>
       <figcaption className="mt-2 text-xs text-muted-foreground">Drag to rotate. A browser demo inspired by my thesis, using made-up data.</figcaption>
     </figure>
   )

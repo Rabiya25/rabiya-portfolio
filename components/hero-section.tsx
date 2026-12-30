@@ -9,7 +9,7 @@ export function HeroSection() {
           <div className="animate-[soft-rise_.7s_ease-out_both]">
             <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">Rabiya Basri</h1>
             <p className="mt-4 text-2xl text-accent">Software Engineer | AR/VR/XR</p>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed">I build engineering tools and 3D applications. At Siemens Healthineers, I cut a 3D data-processing workflow from 1–5 minutes to 1–2 seconds and built an AR inspection app for Magic Leap 2 as my master’s thesis.</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">I’m a software engineer with an M.Sc. in Software Engineering, specialising in AR/VR/XR and real-time 3D. I build interactive applications in C#/.NET and Unity that make complex technical data easier to see, explore and use.</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#work" className="inline-flex items-center bg-accent px-5 py-3.5 text-sm font-semibold text-background">View projects</a>
               <a href="mailto:rabiyabasri2025@gmail.com" className="inline-flex items-center gap-2 border border-border bg-card px-5 py-3.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"><Mail className="h-4 w-4"/> Contact</a>
