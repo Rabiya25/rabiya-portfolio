@@ -8,7 +8,7 @@ export function HeroSection() {
         <div className="grid items-center gap-12 pt-8 lg:grid-cols-2 lg:gap-12 lg:pt-12">
           <div className="animate-[soft-rise_.7s_ease-out_both]">
             <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">Rabiya Basri</h1>
-            <p className="mt-4 text-2xl text-accent">C#/.NET and Unity software engineer</p>
+            <p className="mt-4 text-2xl text-accent">C#/.NET and Unity/AR/XR/VR Software Engineer</p>
             <p className="mt-6 max-w-xl text-lg leading-relaxed">I build engineering tools and 3D applications. At Siemens Healthineers, I cut a 3D data-processing workflow from 1–5 minutes to 1–2 seconds and built an AR inspection app for Magic Leap 2 as my master’s thesis.</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#work" className="inline-flex items-center bg-accent px-5 py-3.5 text-sm font-semibold text-white">View projects</a>
