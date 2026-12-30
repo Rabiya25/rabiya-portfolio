@@ -17,21 +17,33 @@ function HazardHunt() {
   </>
 }
 
+// Isometric block model, ordered bottom to top
+const BLOCKS = Array.from({ length: 4 }, (_, z) => Array.from({ length: 25 }, (_, i) => ({ x: i % 5, y: Math.floor(i / 5), z }))).flat()
+  .filter(b => Math.abs(b.x - 2) + Math.abs(b.y - 2) <= 4 - b.z)
+
 function Pipeline() {
-  const [run, setRun] = useState(0)
+  const [run, setRun] = useState({ id: 0, fast: false })
+  const total = run.fast ? 0.05 : 6
   return <>
-    <div className="flex h-64 flex-col justify-center gap-8">
-      {[['Before: 1–5 minutes', 6], ['After: 1–2 seconds', 0.05]].map(([label, s]) => <div key={label}>
-        <p className="mb-2 text-sm">{label}</p>
-        <div className="h-4 bg-muted"><div key={run} className="h-full origin-left bg-accent" style={run ? { animation: `fill ${s}s linear both` } : { transform: 'scaleX(0)' }} /></div>
-      </div>)}
+    <svg key={run.id} viewBox="0 0 300 220" className="h-64 w-full bg-muted" role="img" aria-label="Block model loading layer by layer">
+      {BLOCKS.map((b, i) => {
+        const x = 150 + (b.x - b.y) * 24, y = 90 + (b.x + b.y) * 12 - b.z * 24
+        return <g key={i} style={run.id ? { animation: `drop ${run.fast ? 0.05 : 0.3}s ${(i / BLOCKS.length) * total}s both` } : { opacity: 0.15 }} stroke="var(--background)">
+          <path d={`M${x} ${y}l24 12-24 12-24-12z`} fill="var(--accent)" />
+          <path d={`M${x - 24} ${y + 12}l24 12v24l-24-12z`} fill="#2b8f86" />
+          <path d={`M${x + 24} ${y + 12}l-24 12v24l24-12z`} fill="#1d655f" />
+        </g>
+      })}
+    </svg>
+    <div className="mt-3 flex flex-wrap gap-2">
+      <button className={btn} onClick={() => setRun(r => ({ id: r.id + 1, fast: false }))}>Load with old pipeline</button>
+      <button className={btn} onClick={() => setRun(r => ({ id: r.id + 1, fast: true }))}>Load with new pipeline</button>
     </div>
-    <button className={btn} onClick={() => setRun(r => r + 1)}>Run both</button>
-    <p className="mt-3 text-sm text-muted-foreground">Replayed about 30 times faster than real time.</p>
+    <p className="mt-3 text-sm" aria-live="polite">{!run.id ? 'My optimisation took a 3D data workflow from 1–5 minutes to 1–2 seconds.' : run.fast ? 'New: 1–2 seconds.' : 'Old: 1–5 minutes.'} <span className="text-muted-foreground">Illustration, about 30 times faster than real time.</span></p>
   </>
 }
 
-const DEMOS = [['Speed up the pipeline', Pipeline], ['Spot the hazards', HazardHunt], ['Drive the soil robot', RobotSim]] as const
+const DEMOS = [['Load a 3D model', Pipeline], ['Spot the hazards', HazardHunt], ['Drive the soil robot', RobotSim]] as const
 
 export function Playground() {
   const [active, setActive] = useState(0)
