@@ -34,7 +34,7 @@ export function InspectionScene() {
         const X = x * Math.cos(v.yaw) + z * Math.sin(v.yaw), Z = z * Math.cos(v.yaw) - x * Math.sin(v.yaw)
         const Y = y * Math.cos(v.pitch) - Z * Math.sin(v.pitch), D = y * Math.sin(v.pitch) + Z * Math.cos(v.pitch)
         const s = 3 / (3 - D)
-        return { sx: size / 2 + X * s * size * 0.34, sy: size / 2 - Y * s * size * 0.34, d: D, s }
+        return { sx: size / 2 + X * s * size * 0.28, sy: size / 2 - Y * s * size * 0.28, d: D, s }
       }
       // wireframe block standing in for the collimator model
       ctx.strokeStyle = '#8ea2c4'
@@ -53,9 +53,12 @@ export function InspectionScene() {
         ctx.globalAlpha = 0.35 + 0.3 * (p.d + 1)
         ctx.fillStyle = `hsl(${220 - point.v * 200} 85% 62%)`
         if (vectors) {
-          const q = project(point.x * k * (1 - point.v * 0.35), point.y * k * (1 - point.v * 0.35), point.z * k * (1 - point.v * 0.35))
+          const q = project(point.x * k * (1 + point.v * 0.35), point.y * k * (1 + point.v * 0.35), point.z * k * (1 + point.v * 0.35))
           ctx.strokeStyle = ctx.fillStyle
-          ctx.beginPath(); ctx.moveTo(q.sx, q.sy); ctx.lineTo(p.sx, p.sy); ctx.stroke()
+          ctx.beginPath(); ctx.moveTo(p.sx, p.sy); ctx.lineTo(q.sx, q.sy)
+          const angle = Math.atan2(q.sy - p.sy, q.sx - p.sx)
+          for (const side of [-0.5, 0.5]) { ctx.moveTo(q.sx, q.sy); ctx.lineTo(q.sx - 6 * Math.cos(angle + side), q.sy - 6 * Math.sin(angle + side)) }
+          ctx.stroke()
         }
         ctx.beginPath(); ctx.arc(p.sx, p.sy, (1.2 + point.v * 2.4) * p.s, 0, Math.PI * 2); ctx.fill()
       }
