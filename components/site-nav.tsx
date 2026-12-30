@@ -1,4 +1,4 @@
-const NAV_LINKS = [['Projects','#work'],['About','#about'],['Experience','#experience'],['Skills','#skills'],['Education','#education'],['Contact','#contact']]
+const NAV_LINKS = [['Projects','#work'],['Demos','#playground'],['About','#about'],['Experience','#experience'],['Skills','#skills'],['Education','#education'],['Contact','#contact']]
 
 export function SiteNav() {
   return (

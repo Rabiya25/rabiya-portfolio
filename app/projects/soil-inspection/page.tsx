@@ -1,3 +1,5 @@
+import { RobotGallery } from '@/components/robot-gallery'
+import { RobotSim } from '@/components/robot-sim'
 import Image from 'next/image'
 import type { Metadata } from 'next'
 
@@ -79,7 +81,7 @@ export default function SoilInspectionPage() {
               <SectionLabel index="01" label="System overview" />
               <div className="grid gap-8 xl:grid-cols-[1fr_.85fr]">
                 <div>
-                  <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Connecting remote operation with physical measurement.</h2>
+                  <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Remote control and soil measurement</h2>
                   <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">The project combined a tracked mobile platform with a custom arm designed to position a soil-moisture probe. A phone provided remote commands, while the embedded controller handled movement and sensor interaction.</p>
                   <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">This was a group project combining mechanical design, embedded programming and system integration. Outdoor testing in winter conditions exposed practical constraints that were not obvious during initial assembly.</p>
                 </div>
@@ -95,7 +97,7 @@ export default function SoilInspectionPage() {
             <section id="architecture" className="scroll-mt-10">
               <SectionLabel index="02" label="System architecture" />
               <div className="flex flex-wrap items-end justify-between gap-4">
-                <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">A command-to-measurement pipeline.</h2>
+                <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">From phone command to reading</h2>
                 <p className="max-w-sm text-xs leading-6 text-muted-foreground">Conceptual system flow based on the group prototype; not a circuit or wiring diagram.</p>
               </div>
               <div className="mt-8 border border-border bg-card">
@@ -114,7 +116,7 @@ export default function SoilInspectionPage() {
 
             <section id="implementation" className="scroll-mt-10">
               <SectionLabel index="03" label="Implementation details" />
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Mechanical design meets embedded control.</h2>
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Arm design and control</h2>
               <div className="mt-8 grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
                 <div>
                   <h3 className="text-lg font-semibold">Arm design and fabrication</h3>
@@ -144,15 +146,30 @@ export default function SoilInspectionPage() {
 
             <section id="validation" className="scroll-mt-10">
               <SectionLabel index="04" label="Testing and debugging" />
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Integration issues found through testing.</h2>
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Problems found in testing</h2>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">Bringing the electronics and mechanical assembly together surfaced practical issues across serial communication, firmware upload, motion control and power delivery.</p>
               <SoilDebugExplorer />
               <p className="mt-5 text-xs leading-6 text-muted-foreground">The prototype was also tested outdoors in winter conditions. The tests helped identify limitations in probe insertion, printed-part durability and battery-powered servo stability.</p>
             </section>
 
+            <section id="demo" className="scroll-mt-10 space-y-10 py-12">
+              <h2 className="text-3xl font-semibold">Photos</h2>
+              <RobotGallery />
+              <h2 className="text-3xl font-semibold">Drive it</h2>
+              <p className="text-sm text-muted-foreground">A simplified browser simulation with made-up readings. Click it to use the keyboard.</p>
+              <RobotSim />
+              <h2 className="text-3xl font-semibold">Team code: moving both servos together</h2>
+              <pre className="overflow-x-auto bg-muted p-4 text-xs leading-6"><code>{`for (int i = start_pos_bottom; i < final_pos_bottom; i++) {
+  j += abs(final_pos_top - start_pos_top) / abs(final_pos_bottom - start_pos_bottom);
+  servo_bottom.write(i);
+  servo_top.write(floor(j));
+  delay(10);
+}`}</code></pre>
+            </section>
+
             <section id="next-steps" className="scroll-mt-10">
               <SectionLabel index="05" label="Engineering reflection" />
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">What the next iteration should improve.</h2>
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Next improvements</h2>
               <div className="mt-7 grid gap-px border border-border bg-white/10 sm:grid-cols-2">
                 <div className="bg-card p-5"><p className="font-mono text-[10px] uppercase tracking-wider text-accent">01 / Mechanical</p><h3 className="mt-3 font-semibold">Redesign the probe mechanism</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Explore a vertical slider and reinforce the arm so the probe can be inserted more consistently into harder soil.</p></div>
                 <div className="bg-card p-5"><p className="font-mono text-[10px] uppercase tracking-wider text-accent">02 / Electrical</p><h3 className="mt-3 font-semibold">Improve power stability</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Investigate servo jitter under battery power and validate the supply under movement load.</p></div>

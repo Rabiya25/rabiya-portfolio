@@ -55,21 +55,21 @@ export default function VRSafetyTrainingPage() {
             <section id="overview" className="scroll-mt-10">
               <p className="mb-5 font-mono text-[11px] uppercase tracking-[.16em] text-accent">01 / PROJECT OVERVIEW</p>
               <div className="grid gap-8 xl:grid-cols-[1fr_.85fr]">
-                <div><h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Turn safety scenarios into spaces people can explore.</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">The project adapted an existing AR safety-training concept into a VR experience for Oculus Quest 2. Instead of treating each room as an isolated scene, the application connected training environments through a lobby, level navigation and portal-based transitions.</p><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The design challenge was to make hazard scenarios reusable while keeping navigation and room progression understandable across the experience.</p></div>
+                <div><h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Safety training in VR</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">The project adapted an existing AR safety-training concept into a VR experience for Oculus Quest 2. Instead of treating each room as an isolated scene, the application connected training environments through a lobby, level navigation and portal-based transitions.</p><p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The design challenge was to make hazard scenarios reusable while keeping navigation and room progression understandable across the experience.</p></div>
                 <div className="border border-border bg-card/50 p-5"><p className="font-mono text-[10px] tracking-widest text-accent">AT A GLANCE</p><div className="mt-4 space-y-4">{details.map(([title, detail]) => <div key={title} className="flex gap-3 border-b border-border pb-4 last:border-0 last:pb-0"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" /><div><h3 className="text-sm font-medium">{title}</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">{detail}</p></div></div>)}</div></div>
               </div>
             </section>
 
             <section id="explorer" className="scroll-mt-10">
-              <p className="mb-5 font-mono text-[11px] uppercase tracking-[.16em] text-accent">02 / PROJECT EVIDENCE</p>
-              <h2 className="mb-7 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">Explore the environments and interaction screens.</h2>
+              <p className="mb-5 font-mono text-[11px] uppercase tracking-[.16em] text-accent">02 / SCREENSHOTS</p>
+              <h2 className="mb-7 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">Screenshots</h2>
               <VREnvironmentExplorer />
               <p className="mt-3 text-xs leading-6 text-muted-foreground">The selector displays the project's existing screenshots. It is an image and feature explorer, not a live VR build.</p>
             </section>
 
             <section id="architecture" className="scroll-mt-10">
               <p className="mb-5 font-mono text-[11px] uppercase tracking-[.16em] text-accent">03 / EXPERIENCE STRUCTURE</p>
-              <h2 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">A connected route through the training experience.</h2>
+              <h2 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">How users move through the training</h2>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {[
                   ['01', 'Lobby', 'Entry point for the training experience and access to the available levels.'],
@@ -82,7 +82,7 @@ export default function VRSafetyTrainingPage() {
 
             <section id="implementation" className="scroll-mt-10">
               <p className="mb-5 font-mono text-[11px] uppercase tracking-[.16em] text-accent">04 / IMPLEMENTATION</p>
-              <h2 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">Reusable interactions across multiple spaces.</h2>
+              <h2 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">What I built</h2>
               <div className="mt-8 divide-y divide-border border-y border-border">
                 {[
                   ['Room interaction flows', 'Developed interaction flows across multiple VR training rooms.'],
@@ -95,9 +95,9 @@ export default function VRSafetyTrainingPage() {
 
             <section id="reflection" className="scroll-mt-10">
               <p className="mb-5 font-mono text-[11px] uppercase tracking-[.16em] text-accent">05 / ENGINEERING REFLECTION</p>
-              <h2 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">What makes a multi-room experience feel like one system?</h2>
+              <h2 className="max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">What I learned?</h2>
               <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">The project brought together scene structure, reusable hazard interactions, room-state handling and navigation. The important engineering consideration was not only implementing an individual interaction, but making it behave consistently as users moved between training spaces.</p>
-              <div className="mt-7 border border-accent/20 bg-accent/[.04] p-5 sm:p-7"><p className="font-mono text-[10px] tracking-widest text-accent">KEY TAKEAWAY</p><p className="mt-3 text-sm leading-7 text-foreground/80">Reusable interaction patterns and predictable navigation are central to making a multi-environment VR application coherent.</p></div>
+              <div className="mt-7 border border-accent/20 bg-accent/[.04] p-5 sm:p-7"><p className="font-mono text-[10px] tracking-widest text-accent">Takeaway</p><p className="mt-3 text-sm leading-7 text-foreground/80">Reusable interaction patterns and predictable navigation are central to making a multi-environment VR application coherent.</p></div>
             </section>
 
             <footer className="flex flex-col justify-between gap-4 border-t border-border pt-7 sm:flex-row sm:items-center"><div><p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">End of case study</p><p className="mt-2 text-sm">VR Safety Training · Unity / Oculus Quest 2</p></div><Link href="/#work" className="inline-flex items-center gap-2 text-sm text-accent transition-colors hover:text-foreground">Back to selected work <ArrowUpRight className="h-4 w-4" /></Link></footer>

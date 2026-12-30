@@ -25,18 +25,18 @@
 }
 
 :root {
-  color-scheme: light;
-  --background: #f5f4ef;
-  --foreground: #17212b;
-  --card: #fffefa;
-  --card-foreground: #17212b;
-  --muted: #eae9e2;
-  --muted-foreground: #66717b;
-  --accent: #244ed8;
-  --accent-foreground: #ffffff;
+  color-scheme: dark;
+  --background: #071012;
+  --foreground: #e8edf7;
+  --card: #0d1b1e;
+  --card-foreground: #e8edf7;
+  --muted: #12262a;
+  --muted-foreground: #9aa7bd;
+  --accent: #4ad6c4;
+  --accent-foreground: #071012;
   --accent-2: #93a8f4;
-  --border: #dcdedb;
-  --ring: #244ed8;
+  --border: #1f3d42;
+  --ring: #4ad6c4;
   --radius: .35rem;
 }
 
@@ -44,7 +44,7 @@
   * { @apply border-border; }
   html { scroll-behavior: smooth; scroll-padding-top: 88px; }
   body { @apply bg-background text-foreground; }
-  ::selection { background: #244ed833; color: #17212b; }
+  ::selection { background: #244ed833; color: #fff; }
   a, button { -webkit-tap-highlight-color: transparent; }
   button, a { outline-offset: 4px; }
   :focus-visible { outline: 2px solid var(--accent); }
@@ -121,3 +121,9 @@
   .scroll-reveal, .scroll-reveal.is-visible { opacity:1; transform:none; }
   .project-card, .project-card:hover { transform:none; box-shadow:none; }
 }
+
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hud { position: relative; }
+.hud::before, .hud::after { content: ''; position: absolute; width: 22px; height: 22px; border: 2px solid var(--accent); pointer-events: none; }
+.hud::before { top: -6px; left: -6px; border-right: 0; border-bottom: 0; }
+.hud::after { bottom: -6px; right: -6px; border-left: 0; border-top: 0; }

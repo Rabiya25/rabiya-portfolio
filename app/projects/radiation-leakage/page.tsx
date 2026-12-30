@@ -55,7 +55,7 @@ export default function RadiationLeakagePage() {
             <section id="overview" className="scroll-mt-10">
               <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>01</span><span className="h-px w-8 bg-accent/50" /><span>Project overview</span></p>
               <div className="grid gap-8 xl:grid-cols-[1fr_.85fr]">
-                <div><h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Make engineering measurements explorable in spatial context.</h2>
+                <div><h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Viewing measurements around the 3D model</h2>
                   <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground">The thesis focused on an AR framework for visualizing radiation leakage measurements around a 3D collimator model. The application brought measurement data and 3D assets into one spatial workflow, with controls for inspecting the visualization.</p>
                   <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">The work involved extending an existing Unity visualization prototype to Magic Leap 2, implementing on-device data and model loading, angular-coordinate mapping, and controller-based interaction.</p>
                 </div>
@@ -68,23 +68,23 @@ export default function RadiationLeakagePage() {
 
             <section id="workflow" className="scroll-mt-10">
               <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>02</span><span className="h-px w-8 bg-accent/50" /><span>Data and application workflow</span></p>
-              <h2 className="mb-7 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">Follow the path from measurement data to spatial inspection.</h2>
+              <h2 className="mb-7 max-w-3xl text-3xl font-semibold tracking-tight md:text-4xl">From CSV data to AR view</h2>
               <RadiationWorkflowExplorer />
             </section>
 
             <section id="interaction" className="scroll-mt-10">
               <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>03</span><span className="h-px w-8 bg-accent/50" /><span>Spatial interaction</span></p>
               <div className="grid gap-8 md:grid-cols-2">
-                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">WORLD-SPACE UI</p><h3 className="mt-3 text-xl font-semibold">Controls placed in the spatial environment.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">The interface used repositionable panels so users could adjust where controls appeared in relation to the AR visualization.</p></div>
-                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">CONTROLLER INPUT</p><h3 className="mt-3 text-xl font-semibold">Precise controls in the AR environment.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">Controller-based ray interaction supports UI selection, while touchpad input adjusts the visualization scale. A grab handle allows the world-space UI panel to be repositioned.</p></div>
-                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">THRESHOLD FILTERING</p><h3 className="mt-3 text-xl font-semibold">Focus the visualization.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">Threshold-based filtering provided a way to narrow the displayed measurement information during inspection.</p></div>
-                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">MODULAR APPLICATION</p><h3 className="mt-3 text-xl font-semibold">Separate concerns, connect the workflow.</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">The implementation separates data ingestion, angular-coordinate mapping, mesh generation and interaction into modular components. CSV datasets and GLB collimator models are selected at runtime through an Android file-picker workflow.</p></div>
+                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">WORLD-SPACE UI</p><h3 className="mt-3 text-xl font-semibold">Movable panels</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">The interface used repositionable panels so users could adjust where controls appeared in relation to the AR visualization.</p></div>
+                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">CONTROLLER INPUT</p><h3 className="mt-3 text-xl font-semibold">Ray and touchpad controls</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">Controller-based ray interaction supports UI selection, while touchpad input adjusts the visualization scale. A grab handle allows the world-space UI panel to be repositioned.</p></div>
+                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">THRESHOLD FILTERING</p><h3 className="mt-3 text-xl font-semibold">Filtering by value</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">Threshold-based filtering provided a way to narrow the displayed measurement information during inspection.</p></div>
+                <div className="border border-border bg-card p-6"><p className="font-mono text-[10px] tracking-wider text-accent">MODULAR APPLICATION</p><h3 className="mt-3 text-xl font-semibold">Modular design</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">The implementation separates data ingestion, angular-coordinate mapping, mesh generation and interaction into modular components. CSV datasets and GLB collimator models are selected at runtime through an Android file-picker workflow.</p></div>
               </div>
             </section>
 
             <section id="engineering" className="scroll-mt-10">
               <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>04</span><span className="h-px w-8 bg-accent/50" /><span>Engineering implementation</span></p>
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">The engineering work behind the experience.</h2>
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">What I built</h2>
               <div className="mt-8 divide-y divide-border border-y border-border">
                 {[
                   ['Unity and C#', 'Developed a modular AR application and integrated the visualization workflow.'],
@@ -97,7 +97,7 @@ export default function RadiationLeakagePage() {
 
             <section id="scope" className="scroll-mt-10">
               <p className="mb-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.16em] text-accent"><span>05</span><span className="h-px w-8 bg-accent/50" /><span>Project scope</span></p>
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">An AR workflow shaped around the inspection task.</h2>
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">What the project covers</h2>
               <p className="mt-5 max-w-3xl text-sm leading-7 text-muted-foreground">The framework extends an existing Unity-based desktop visualization prototype to a standalone Magic Leap 2 application. CSV measurement datasets and GLB collimator models can be selected and loaded on-device through Android file access, without a network or cloud dependency.</p><p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">The visualization is positioned around a digital collimator model in the AR scene. It does not perform physical registration of the virtual model to a real collimator; that was outside the thesis scope.</p>
               <div className="mt-8 grid gap-4 sm:grid-cols-2"><div className="border border-border bg-card p-5"><p className="font-mono text-[10px] tracking-widest text-accent">DATA HANDLING</p><p className="mt-3 text-sm leading-6 text-muted-foreground">Associate structured measurement records with the corresponding collimator geometry and 3D assets.</p></div><div className="border border-border bg-card p-5"><p className="font-mono text-[10px] tracking-widest text-accent">APPLICATION INTERACTION</p><p className="mt-3 text-sm leading-6 text-muted-foreground">Provide spatial controls for navigating the model and filtering measurement information.</p></div></div>
               <div className="mt-8 border border-accent/20 bg-accent/[.04] p-5 sm:p-7"><p className="font-mono text-[10px] tracking-widest text-accent">PROJECT CONTEXT</p><p className="mt-3 text-sm leading-7 text-foreground/75">This case study describes the non-confidential technical scope of the thesis. It excludes proprietary Siemens data, internal screenshots and real measurement values.</p></div>
