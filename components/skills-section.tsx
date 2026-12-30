@@ -1,10 +1,10 @@
 const GROUPS = [
- {id:'software',title:'Software development',summary:'Developing application features, reusable components and maintainable code.',skills:['C#','.NET','C++','Python','Object-oriented programming','Modular architecture','Data structures & algorithms','Design patterns','Debugging','Performance profiling']},
- {id:'data',title:'Data handling & integration',summary:'Working with structured data, file-based workflows and software integration.',skills:['SQL','SQL Server','JSON','CSV','Data parsing and validation','File handling','SDK integration','Runtime configuration']},
- {id:'xr',title:'Unity, 3D & XR',summary:'Building interactive real-time 3D applications and immersive experiences.',skills:['Unity','Unity URP','Real-time 3D visualization','Runtime asset loading','GLB / glTF','OpenXR','XR Interaction Toolkit','Magic Leap 2','Oculus Quest 2','Controller-based interaction','Ray-based UI selection','Touchpad input','Spatial UI']},
- {id:'ux',title:'Interaction & usability',summary:'Designing interfaces and evaluating interactions around user workflows.',skills:['Interaction design','Spatial interaction','Operator usability testing','Reusable interaction patterns','Requirements clarification']},
- {id:'3d',title:'3D & physical prototyping',summary:'Preparing 3D assets and connecting digital designs with physical prototypes.',skills:['Blender','CAD models','GLB / glTF','Runtime asset loading','Fusion 360','3D printing','Sensor integration','Bluetooth communication']},
- {id:'quality',title:'Testing & development tools',summary:'Testing application behaviour, investigating defects and validating changes.',skills:['Unity Test Framework','Edit Mode testing','Play Mode testing','Functional testing','Integration testing','Software validation','Git','Visual Studio','VS Code','Blender']}
+ {id:'xr',title:'XR and real-time 3D',skills:['Unity (URP)', 'OpenXR', 'XR Interaction Toolkit', 'ARCore', 'ARKit', 'Magic Leap 2', 'Meta Quest 2', 'Spatial UI', 'Controller interaction', 'Runtime model loading (GLB/glTF)', 'Mesh generation']},
+ {id:'code',title:'Programming languages',skills:['C#', 'Python', 'C++', 'SQL']},
+ {id:'data',title:'.NET and data',skills:['.NET', 'SQL Server', 'JSON', 'CSV', 'Data parsing and validation', 'SDK integration', 'Performance profiling', 'pandas', 'Jupyter', 'Selenium']},
+ {id:'hw',title:'3D, hardware and embedded',skills:['Blender', 'Fusion 360', 'CAD model integration', '3D printing', 'Arduino', 'PlatformIO', 'UART', 'Bluetooth', 'Sensor integration', 'Android plugins']},
+ {id:'test',title:'Testing and tools',skills:['Unity Test Framework', 'Integration testing', 'Usability testing', 'Git', 'Visual Studio', 'VS Code']},
+ {id:'lang',title:'Spoken languages',skills:['English (C1)', 'German (B1)']}
 ]
 
 export function SkillsSection() {

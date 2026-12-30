@@ -1,5 +1,5 @@
 import { InspectionScene } from '@/components/inspection-scene'
-import { Mail } from 'lucide-react'
+import { ContactButton } from '@/components/contact-button'
 
 export function HeroSection() {
   return (
@@ -12,7 +12,7 @@ export function HeroSection() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed">I’m a software engineer with an M.Sc. in Software Engineering, specialising in AR/VR/XR and real-time 3D. I build interactive applications in C#/.NET and Unity that make complex technical data easier to see, explore and use.</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a href="#work" className="inline-flex items-center bg-accent px-5 py-3.5 text-sm font-semibold text-background">View projects</a>
-              <a href="mailto:rabiyabasri2025@gmail.com" className="inline-flex items-center gap-2 border border-border bg-card px-5 py-3.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"><Mail className="h-4 w-4"/> Contact</a>
+              <ContactButton/>
               <a href="https://github.com/Rabiya25" target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-border bg-card px-5 py-3.5 text-sm font-medium hover:border-accent">GitHub</a>
             </div>
             <p className="mt-8 text-sm text-muted-foreground">Based in Germany. Looking for full-time software engineering roles.</p>
