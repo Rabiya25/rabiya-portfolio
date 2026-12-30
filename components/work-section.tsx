@@ -16,8 +16,7 @@ export function WorkSection() {
     <section id="work" className="border-b border-border">
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div><p className="section-kicker font-mono text-[10px] uppercase tracking-[.18em]">01 / Selected work</p><h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Software and engineering projects.</h2></div>
-          <p className="max-w-sm text-sm leading-6 text-muted-foreground md:text-right">Projects spanning industrial software, real-time 3D, XR and embedded systems. Each case study outlines the problem, implementation and engineering decisions.</p>
+          <div><h2 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-5xl">Selected projects</h2></div>
         </div>
         <div className="mt-12 divide-y divide-border border-y border-border">
           {PROJECTS.map(project => (
@@ -29,7 +28,7 @@ export function WorkSection() {
               )}
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <p className="font-mono text-[9px] tracking-[.15em] text-accent">{project.number} / {project.meta}</p>
+                  <p className="font-mono text-[9px] tracking-[.15em] text-accent">{project.meta}</p>
                   <span className="border border-border px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest text-muted-foreground">{project.category}</span>
                 </div>
                 <h3 className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">{project.title}</h3>

@@ -1,11 +1,5 @@
 import Image from 'next/image'
-import { ArrowDown, ArrowUpRight, Mail, MapPin } from 'lucide-react'
-
-const expertise = [
-  ['01', 'Application development', 'C# · .NET · Python'],
-  ['02', 'Data & integration', 'SQL · JSON · CSV · APIs'],
-  ['03', 'Real-time 3D & XR', 'Unity · C# · OpenXR · Magic Leap 2'],
-]
+import { Mail } from 'lucide-react'
 
 export function HeroSection() {
   return (
@@ -13,30 +7,22 @@ export function HeroSection() {
       <div className="mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-10 md:pb-24 md:pt-20">
         <div className="grid items-center gap-12 pt-8 lg:grid-cols-[1.35fr_.65fr] lg:gap-12 lg:pt-12">
           <div className="animate-[soft-rise_.7s_ease-out_both]">
-            <p className="font-mono text-xs uppercase tracking-[.2em] text-accent">Hello, I’m Rabiya Basri</p>
-            <h1 className="mt-6 max-w-4xl text-[clamp(4rem,9vw,8.5rem)] font-semibold leading-[.88] tracking-[-.075em]">Software<br/><span className="text-accent">for engineering.</span></h1>
-            <p className="mt-8 max-w-2xl text-xl leading-relaxed tracking-tight text-foreground/90 md:text-2xl">I build C#/.NET applications, data-processing tools and Unity-based 3D software for engineering workflows.</p>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">Software Engineer with an M.Sc. in Software Engineering and more than two years of experience across roles at Siemens Healthineers. I have worked on C#/.NET automation, engineering-data workflows and Unity-based visualization, from runtime asset integration to interactive AR applications.</p>
+            <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">Rabiya Basri</h1>
+            <p className="mt-4 text-2xl text-accent">C#/.NET and Unity software engineer</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">I build engineering tools and 3D applications. At Siemens Healthineers, I cut a 3D data-processing workflow from 1–5 minutes to 1–2 seconds and built an AR inspection app for Magic Leap 2 as my master’s thesis.</p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a data-magnetic href="#work" className="interactive-button inline-flex items-center gap-3 bg-accent px-5 py-3.5 text-xs font-semibold text-white">View selected projects <ArrowUpRight className="h-4 w-4"/></a>
+              <a href="#work" className="inline-flex items-center bg-accent px-5 py-3.5 text-sm font-semibold text-white">View projects</a>
               <a href="mailto:rabiyabasri2025@gmail.com" className="inline-flex items-center gap-2 border border-border bg-card px-5 py-3.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"><Mail className="h-4 w-4"/> Contact</a>
+              <a href="https://github.com/Rabiya25" target="_blank" rel="noopener noreferrer" className="inline-flex items-center border border-border bg-card px-5 py-3.5 text-sm font-medium hover:border-accent">GitHub</a>
             </div>
-            <div className="mt-12 grid max-w-2xl gap-0 border-y border-border sm:grid-cols-3">
-              {expertise.map(([n,title,detail]) => <div key={n} className="border-b border-border py-4 last:border-0 sm:border-b-0 sm:border-r sm:px-4 sm:first:pl-0 sm:last:border-0"><p className="font-mono text-[10px] text-accent">{n}</p><p className="mt-2 text-sm font-semibold">{title}</p><p className="mt-1 text-[11px] leading-5 text-muted-foreground">{detail}</p></div>)}
-            </div>
-            <p className="mt-7 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground"><MapPin className="h-3.5 w-3.5 text-accent"/> Germany <span className="text-border">/</span> Open to software engineering opportunities</p>
+            <p className="mt-8 text-sm text-muted-foreground">Based in Germany. Looking for full-time software engineering roles.</p>
           </div>
           <div className="relative mx-auto w-full max-w-[340px] animate-[soft-rise_.9s_ease-out_both] lg:ml-auto">
-            <div className="absolute -right-4 -top-4 z-10 hidden border border-border bg-background px-4 py-3 font-mono text-[9px] uppercase tracking-widest text-muted-foreground sm:block">Profile / 001</div>
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#d9dce0]">
+                        <div className="relative aspect-[4/5] overflow-hidden bg-[#d9dce0]">
               <Image src="/images/rabiya.jpg" alt="Portrait of Rabiya Basri" fill priority sizes="(max-width: 1024px) 90vw, 340px" className="object-cover object-center"/>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101923]/55 via-transparent to-transparent"/>
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white"><div><p className="font-mono text-[9px] uppercase tracking-[.18em] text-white/70">Software Engineer</p><p className="mt-1 text-2xl font-semibold tracking-tight">Rabiya Basri</p></div><span className="border border-white/40 px-2 py-1 font-mono text-[9px]">M.Sc. ’26</span></div>
-            </div>
-            <div className="mt-3 flex items-center justify-between border-b border-border pb-3 font-mono text-[9px] uppercase tracking-wider text-muted-foreground"><span>C#/.NET / Data / 3D</span><span>01 — 05</span></div>
+              </div>
           </div>
         </div>
-        <a href="#work" className="mt-12 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground transition-colors hover:text-accent"><ArrowDown className="h-3.5 w-3.5"/> Scroll to explore</a>
       </div>
     </section>
   )
